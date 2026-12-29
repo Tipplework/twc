@@ -1,6 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/playfair-display/wght.css'
-import '@fontsource-variable/inter/wght.css'
+import '@fontsource-variable/special-gothic/wdth.css'
 import App from './App.tsx'
 import './index.css'
 

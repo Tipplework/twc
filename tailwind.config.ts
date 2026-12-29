@@ -1,4 +1,7 @@
 import type { Config } from "tailwindcss";
+import aspectRatio from "@tailwindcss/aspect-ratio";
+import lineClamp from "@tailwindcss/line-clamp";
+import animate from "tailwindcss-animate";
 
 export default {
 	darkMode: ["class"],
@@ -120,9 +123,5 @@ export default {
 			}
 		}
 	},
-	plugins: [
-		require("tailwindcss-animate"),
-		require('@tailwindcss/line-clamp'),
-		require('@tailwindcss/aspect-ratio')
-	]
+	plugins: [animate, lineClamp, aspectRatio]
 } satisfies Config;

@@ -1,6 +1,8 @@
+import "@fontsource-variable/playfair-display/wght.css";
+import "@fontsource-variable/inter/wght.css";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { cmsConfigured, supabase } from "@/lib/cms/client";
+import { cmsConfigured, cmsReadOnly, supabase } from "@/lib/cms/client";
 import { db, type Profile } from "@/admin/api";
 import { Field, fieldClass } from "@/admin/ui";
 import { ProjectEditor, ProjectList } from "@/admin/ProjectScreen";
@@ -45,6 +47,15 @@ function Setup() {
 set role = 'super_admin', active = true
 where email = 'you@tippleworks.com';`}</pre>
       </div>
+    </main>
+  );
+}
+
+function ReadOnly() {
+  return (
+    <main className="min-h-screen bg-[#f4f1ea] px-6 py-16 text-[#161616]">
+      <h1 className="text-4xl font-semibold tracking-[-0.04em]">Editing is off on this preview</h1>
+      <p className="mt-6 max-w-2xl text-base leading-7">This preview shows the live site's published content, so a change made here would change the live site. Sign in at www.tippleworks.com/admin to edit.</p>
     </main>
   );
 }
@@ -196,7 +207,7 @@ export default function AdminApp() {
   const location = useLocation();
 
   useEffect(() => {
-    if (!supabase) return;
+    if (!supabase || cmsReadOnly) return;
     let live = true;
     const load = async () => {
       const { data } = await supabase.auth.getSession();
@@ -226,6 +237,7 @@ export default function AdminApp() {
     };
   }, []);
 
+  if (cmsReadOnly) return <ReadOnly />;
   if (!cmsConfigured || !supabase) return <Setup />;
   if (!ready) return <main className="grid min-h-screen place-items-center bg-[#f4f1ea]">Checking access…</main>;
   if (!profile) return <Login />;

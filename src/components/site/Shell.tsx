@@ -28,6 +28,7 @@ function Header() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(true);
+  const [flat, setFlat] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
@@ -40,7 +41,7 @@ function Header() {
       frame = 0;
       const y = window.scrollY;
       const under = Array.from(document.querySelectorAll<HTMLElement>("[data-head]")).filter((el) => { const box = el.getBoundingClientRect(); return box.top <= 40 && box.bottom > 40; }).pop();
-      if (under) setDark(under.dataset.head === "dark");
+      if (under) { setDark(under.dataset.head === "dark"); setFlat("flat" in under.dataset); }
       if (Math.abs(y - last) > 6) { setHidden(y > last && y > 160); last = y; }
       setSolid(y > 160);
     };
@@ -83,7 +84,7 @@ function Header() {
   }, { dependencies: [open], scope: menu });
 
   return (
-    <header className={`site-header${dark || open ? " on-dark" : ""}${hidden && !open ? " is-hidden" : ""}${solid && !open ? " is-solid" : ""}`}>
+    <header className={`site-header${dark || open ? " on-dark" : ""}${flat && !open ? " on-colour" : ""}${hidden && !open ? " is-hidden" : ""}${solid && !open ? " is-solid" : ""}`}>
       <a className="skip" href="#main">Skip to content</a>
       <Go to="/" className="site-logo" aria-label="Tipple Works Co., home"><Wordmark /></Go>
       <nav className="site-nav" aria-label="Main">
@@ -110,20 +111,20 @@ function Footer({ invite }: { invite: boolean }) {
 
   useGSAP(() => {
     if (!invite || reducedMotion()) return;
-    const stacked = innerWidth <= 760;
-    // The circles start as one and settle into the logo as you reach the end.
-    gsap.from(".close-disc", { xPercent: (index) => (stacked ? 0 : [70, 0, -70][index]), yPercent: (index) => (stacked ? [46, 0, -46][index] : 0), scale: 0.7, ease: "none", scrollTrigger: { trigger: ".close", start: "top 90%", end: "top 15%", scrub: 0.6 } });
+    // The last two circles roll in from the sides and settle behind the words.
+    gsap.from(".close-disc", { xPercent: (index) => [-130, 130][index], rotation: (index) => [-120, 120][index], ease: "none", scrollTrigger: { trigger: ".close", start: "top 85%", end: "bottom bottom", scrub: 0.6 } });
   }, { scope: root });
 
   return (
-    <footer ref={root} className="site-footer" data-head="dark">
+    <footer ref={root} className="site-footer">
       {invite && (
-        <Go to="/contact" className="close" aria-label="Let's talk. Go to contact">
-          <span className="close-discs" aria-hidden="true"><i className="close-disc" /><i className="close-disc" /><i className="close-disc" /></span>
-          <span className="close-text">Let’s talk.</span>
+        <Go to="/contact" className="close" data-head="light" data-flat="">
+          <span className="close-discs" aria-hidden="true"><i className="close-disc" /><i className="close-disc" /></span>
+          <span className="close-text">Let’s talk</span>
+          <span className="close-note">Tell us what you’re launching, fixing or dreaming up.</span>
         </Go>
       )}
-      <div className="foot">
+      <div className="foot" data-head="dark">
         <Wordmark className="foot-logo" />
         <nav aria-label="Footer">{links.map((link) => <Go key={link.id} to={link.href}>{link.label}</Go>)}</nav>
         <address>

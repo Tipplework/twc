@@ -1,5 +1,5 @@
 import { brands, findBrand, logoSize, type Brand } from "@/data/brands";
-import { caseStudies, type CaseStudy } from "@/data/caseStudies";
+import { caseStudies, workOrder, type CaseStudy } from "@/data/caseStudies";
 import { projectData, type Project } from "@/lib/projectData";
 import type { CmsClient, CmsSection, CmsSeo, CmsService, CmsTeamMember, CmsTestimonial, SiteSettings } from "@/lib/cms/public";
 
@@ -93,8 +93,21 @@ export function refreshSeo(row: CmsSeo): CmsSeo {
 
 export type SiteProject = Project & { study?: CaseStudy; coverImage?: string; coverIsNew: boolean; copyIsNew: boolean };
 
+/** Case studies written after the CMS was filled. They have no CMS row, so the code supplies them. */
+const newProjects: Project[] = workOrder.filter((slug) => !projectData.some((item) => item.slug === slug)).map((slug) => {
+  const study = caseStudies[slug];
+  return { slug, title: study.title, image: study.cover, category: study.sector, client: study.client, year: study.years, description: study.overview };
+});
+export const localProjects = [...projectData, ...newProjects];
+
+/** The CMS decides which of its own projects are public. New case studies are added to them, never replaced by them. */
+export function withNewProjects(rows: Project[]) {
+  const known = new Set(rows.map((row) => row.slug));
+  return [...rows, ...newProjects.filter((project) => !known.has(project.slug))];
+}
+
 export function refreshProject(project: Project): SiteProject {
-  const seed = projectData.find((item) => item.slug === project.slug);
+  const seed = localProjects.find((item) => item.slug === project.slug);
   const study = caseStudies[project.slug];
   if (!seed || !study) return { ...project, coverImage: project.image, coverIsNew: false, copyIsNew: false };
   const copyIsNew = project.description === seed.description;
@@ -116,7 +129,7 @@ export function refreshProject(project: Project): SiteProject {
 }
 
 export const isSeedGallery = (project: Project) => {
-  const seed = projectData.find((item) => item.slug === project.slug);
+  const seed = localProjects.find((item) => item.slug === project.slug);
   const src = (list?: Project["gallery"]) => (list || []).map((item) => (typeof item === "string" ? item : item.src)).join("|");
   return Boolean(seed) && src(project.gallery) === src(seed?.gallery);
 };
@@ -126,20 +139,26 @@ export type WallClient = { id: string; name: string; sector: string; href: strin
 const wallBrand = (brand: Brand): WallClient => ({
   id: brand.id, name: brand.name, sector: brand.sector, brand,
   href: brand.caseStudy ? `/project/${brand.caseStudy}` : null,
-  logo: { src: `/clients/${brand.logo}.webp`, ...logoSize(brand.logo) },
+  logo: brand.logo && { src: `/clients/${brand.logo}.webp`, ...logoSize(brand.logo) },
 });
 
+/** Brands the CMS was filled with in 2025. Only these can be hidden by unpublishing them in the admin. */
+const CMS_BRANDS = new Set(["sula", "paul-and-mike", "sulafest", "zomato", "forbes", "provogue", "rasa", "sprig", "the-source", "york", "naar", "beyond", "dsg", "space", "estate-monkeys", "momo-land", "buns-and-slices", "matero", "zealo", "vliv", "copper-grillhouse", "british-brewing", "elaan", "shakacan", "kiddopia"]);
+
 /**
- * With the CMS online it decides who appears, so hiding or adding a client in
- * the admin still works. The brand registry supplies spelling, sector and artwork.
+ * The brand registry is the portfolio. The CMS can hide one of its own brands,
+ * replace a logo, link a project or add a client, but its older, shorter list
+ * never removes a brand it has not heard of.
  */
 export function buildWall(rows: CmsClient[] | null): WallClient[] {
   if (!rows?.length) return brands.map(wallBrand);
   const listed = new Map(rows.map((row) => [findBrand(row.name)?.id ?? `cms-${row.id}`, row]));
-  const known = brands.filter((brand) => listed.has(brand.id)).map((brand) => {
-    const row = listed.get(brand.id)!;
-    const uploaded = !row.image.startsWith("/lovable-uploads/");
-    return { ...wallBrand(brand), href: row.slug ? `/project/${row.slug}` : null, ...(uploaded && row.image ? { logo: undefined, image: row.image } : {}) };
+  const known = brands.filter((brand) => listed.has(brand.id) || !CMS_BRANDS.has(brand.id)).map((brand) => {
+    const base = wallBrand(brand);
+    const row = listed.get(brand.id);
+    if (!row) return base;
+    const uploaded = row.image && !row.image.startsWith("/lovable-uploads/");
+    return { ...base, href: row.slug ? `/project/${row.slug}` : base.href, ...(uploaded ? { logo: undefined, image: row.image } : {}) };
   });
   const added = rows.filter((row) => !findBrand(row.name)).map((row) => ({ id: `cms-${row.id}`, name: row.name, sector: row.category, href: row.slug ? `/project/${row.slug}` : null, image: row.image }));
   return [...known, ...added];

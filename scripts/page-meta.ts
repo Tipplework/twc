@@ -37,22 +37,24 @@ const preload = (name: string, sizes = "100vw") => {
  * gets its own HTML file with the right title, description and image, plus a sitemap.
  */
 export function pageMeta(): Plugin {
+  let dist = path.resolve("dist");
   return {
     name: "twc-page-meta",
     apply: "build",
+    configResolved(config) { dist = path.resolve(config.root, config.build.outDir); },
     closeBundle() {
-      const dist = path.resolve("dist");
       const shell = fs.readFileSync(path.join(dist, "index.html"), "utf8");
       const pages: Record<string, Page> = {};
       for (const [route, page] of Object.entries(seo.pages)) pages[route] = { ...page, image: seo.image };
-      pages["/"].preload = preload("sulafest-crowd");
+      pages["/"].preload = preload("film-game-on").replace("<link ", '<link media="(min-aspect-ratio: 4/5)" ') + `\n    <link rel="preload" as="image" fetchpriority="high" media="(max-aspect-ratio: 4/5)" href="/work/film-game-on-tall-640.webp" />`;
+      pages["/work"].preload = preload("film-game-on").replace("<link ", '<link media="(max-width: 760px)" ');
       for (const slug of workOrder) {
         const study = caseStudies[slug];
         pages[`/project/${slug}`] = {
           title: `${study.title} | Tipple Works Co.`,
           description: `${study.line}. ${study.scope.slice(0, 3).join(", ")} by Tipple Works Co.`,
           image: seo.image,
-          preload: preload(study.cover),
+          preload: study.discs ? undefined : preload(study.film ? `film-${study.film}` : study.cover, "(max-width: 760px) 170vw, 100vw"),
         };
       }
       for (const [route, page] of Object.entries(pages)) {

@@ -18,10 +18,10 @@ export default function Work() {
   return (
     <Shell>
       <section className="work-page paper" data-head="light">
-        <h1>{copy(page?.content?.heading, "Work")}</h1>
+        <div className="work-head"><h1>{copy(page?.content?.heading, "Work")}</h1>
         <div className="filters" role="group" aria-label="Filter work by industry">
           {filters.map((name) => <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}</button>)}
-        </div>
+        </div></div>
         <p className="sr-only" role="status">{shown.length} projects shown</p>
         <div className="work-grid" key={filter}>{shown.map((project, index) => <WorkTile key={project.slug} project={project} heading="h2" eager={index < 2} />)}</div>
       </section>

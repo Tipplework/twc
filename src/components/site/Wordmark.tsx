@@ -1,6 +1,6 @@
 import { WORDMARK } from "./wordmark-path";
 
-/** The TWC lockup. Lettering follows the text colour, circles never change. */
+/** The TWC lockup. Lettering follows the text colour, circles keep their colours and gain a thin ring on coloured backgrounds. */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 1959 227" role="img" aria-label="Tipple Works Co.">

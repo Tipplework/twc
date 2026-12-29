@@ -14,22 +14,22 @@ export default function About() {
 
   useGSAP(() => {
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(".founder-lens img", { clipPath: "circle(0% at 50% 50%)", duration: 1.1, stagger: 0.12, ease: "power3.inOut", scrollTrigger: { trigger: ".founders", start: "top 70%", once: true } });
+gsap.from(".founder-photo", { yPercent: (index) => [12, 0, 22][index] ?? 12, ease: "none", scrollTrigger: { trigger: ".founders", start: "top bottom", end: "top 20%", scrub: 0.4 } });
     });
   }, { scope: root });
 
   return (
     <Shell>
       <div ref={root}>
-        <section className="about-head" data-head="dark">
+        <section className="about-head paper" data-head="light">
           <h1>{copy(content.headline, "An agency that behaves like part of your team.")}</h1>
         </section>
-        <section className="founders" data-head="dark">
+        <section className="founders paper" data-head="light">
           <h2 className="sr-only">Founders</h2>
           <ul>
             {team.map((person, index) => (
               <li key={person.id}>
-                <div className={`founder-lens dot-${index % 3}`}><img src={person.image} alt={person.name} loading="lazy" /></div>
+                <div className={`founder-photo dot-${index % 3}`}><img src={person.image} alt={person.name} loading="lazy" /></div>
                 <h3>{person.name}</h3>
                 <p>{person.role}</p>
                 {person.bio && <p>{person.bio}</p>}
@@ -42,10 +42,10 @@ export default function About() {
           <div><h2>{copy(content.philosophy_heading, "Creative comes first")}</h2><p>{copy(content.philosophy, "Tipple Works Co. is an independent marketing and design agency, led by its founders. We started close to wine, food and hospitality, where people decide with their senses, and we bring that eye to every brand we take on.")}</p></div>
           <div><h2>{copy(content.how_heading, "We stay close")}</h2><p>{copy(content.how, "Some clients hand us a single label. Others hand us the year. Either way you talk to the people doing the work, and we learn your business well enough to argue with you about it.")}</p></div>
         </section>
-        <section className="join paper" data-head="light">
+        <section className="join" data-head="dark" data-flat="">
           <h2>{copy(content.join_heading, "Want to work here?")}</h2>
           <p>{copy(content.join_body, "Send us something you made and are proud of.")}</p>
-          <a className="button is-dark" href={`mailto:${settings.careers_email}`}>{copy(content.join_label, "Email your work")}</a>
+          <a className="button" href={`mailto:${settings.careers_email}`}>{copy(content.join_label, "Email your work")}</a>
         </section>
       </div>
     </Shell>

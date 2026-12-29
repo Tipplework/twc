@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import seoDefaults from "@/data/seo.json";
-import { buildWall, realTestimonials, refreshProject, refreshSeo, refreshSettings, refreshTeam, servicesEdited } from "@/lib/cms/refresh";
-import { projectData, type Project } from "@/lib/projectData";
+import { buildWall, localProjects, realTestimonials, refreshProject, refreshSeo, refreshSettings, refreshTeam, servicesEdited, withNewProjects } from "@/lib/cms/refresh";
+import type { Project } from "@/lib/projectData";
 import {
   getClients,
   getFeaturedProjects,
@@ -39,12 +39,12 @@ function useAsync<T>(load: () => Promise<T | null | undefined>) {
   return value;
 }
 
-export function useProjects(fallback: Project[] = projectData) {
+export function useProjects(fallback: Project[] = localProjects) {
   const [projects, setProjects] = useState(fallback);
   useEffect(() => {
     let live = true;
     getProjects().then((rows) => {
-      if (live && rows?.length) setProjects(rows);
+      if (live && rows?.length) setProjects(withNewProjects(rows));
     });
     return () => {
       live = false;
@@ -72,9 +72,9 @@ export function useFeaturedOverride() {
 }
 
 export function useProject(slug: string | undefined, preview: boolean) {
-  const local = projectData.find((item) => item.slug === slug);
+  const local = localProjects.find((item) => item.slug === slug);
   const localNext = local
-    ? projectData[(projectData.findIndex((item) => item.slug === local.slug) + 1) % projectData.length]
+    ? localProjects[(localProjects.findIndex((item) => item.slug === local.slug) + 1) % localProjects.length]
     : undefined;
   const [project, setProject] = useState(local);
   const [next, setNext] = useState(localNext);
@@ -82,7 +82,7 @@ export function useProject(slug: string | undefined, preview: boolean) {
 
   useEffect(() => {
     let live = true;
-    setProject(projectData.find((item) => item.slug === slug));
+    setProject(localProjects.find((item) => item.slug === slug));
     setMissing(false);
     (async () => {
       if (preview && slug) {
@@ -90,8 +90,9 @@ export function useProject(slug: string | undefined, preview: boolean) {
         if (!live) return;
         if (draft) setProject(draft);
       }
-      const rows = await getProjects();
-      if (!live || !rows) return;
+      const cms = await getProjects();
+      if (!live || !cms) return;
+      const rows = withNewProjects(cms);
       const published = rows.find((item) => item.slug === slug);
       if (!preview && !published) setMissing(true);
       if (!preview && published) setProject(published);

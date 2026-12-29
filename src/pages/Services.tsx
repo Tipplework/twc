@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { useCapabilities } from "@/components/site/CapabilityList";
+import { useCapabilities } from "@/components/site/Capabilities";
 import { Pic } from "@/components/site/Pic";
 import { Shell } from "@/components/site/Shell";
+import { GROUPS } from "@/data/capabilities";
 import { usePage, usePageSeo } from "@/lib/cms/usePublic";
 
 export default function Services() {
@@ -29,25 +30,32 @@ export default function Services() {
 
   return (
     <Shell>
-      <section className="services-head" data-head="dark">
-        <h1>What we do</h1>
+      <section className="services-head paper" data-head="light">
+        <h1><span>Think it,</span> <span>make it,</span> <span>run it</span></h1>
         <div>
           <p>Bring us in for one job or the whole year. The same people think it through, design it, make it and put it in front of customers.</p>
           <div className="actions">
-            <a className="button is-light" href={deck} target="_blank" rel="noopener noreferrer">{String(page?.content?.deck_label || "View our deck")}</a>
+            <a className="button is-solid" href={deck} target="_blank" rel="noopener noreferrer">{String(page?.content?.deck_label || "View our deck")}</a>
             <button type="button" className="button" onClick={share}>{copied ? "Link copied" : String(page?.content?.share_label || "Share")}</button>
           </div>
         </div>
       </section>
-      <section className="services-list paper" data-head="light">
-        {list.map((item) => (
-          <article key={item.slug} id={item.slug}>
-            <h2>{item.title}</h2>
-            <div><p>{item.description}</p><ul>{item.items.map((name) => <li key={name}>{name}</li>)}</ul></div>
-            <div className="service-lens"><Pic name={item.image} alt="" sizes="(max-width: 760px) 40vw, 22vw" /></div>
-          </article>
-        ))}
-      </section>
+      {GROUPS.map((group, index) => {
+        const items = list.filter((item) => item.group === group);
+        return items.length > 0 && (
+          <section key={group} className={`service-field dot-${index}`} data-head={index === 2 ? "dark" : "light"} data-flat="" aria-label={group}>
+            <h2>{group}</h2>
+            <div>
+              {items.map((item) => (
+                <article key={item.slug} id={item.slug}>
+                  <div className="service-pic"><Pic name={item.image} alt="" sizes="(max-width: 760px) 100vw, 26vw" /></div>
+                  <div><h3>{item.title}</h3><p>{item.description}</p><ul>{item.items.map((name) => <li key={name}>{name}</li>)}</ul></div>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </Shell>
   );
 }

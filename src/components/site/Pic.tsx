@@ -22,4 +22,8 @@ export function Pic({ name, alt, sizes = "100vw", eager, focus, className }: Pro
   );
 }
 
-export const ratioOf = (name: string) => (library[name] ? library[name].w / library[name].h : 1.5);
+/** One mid-size file, for link previews. */
+export const srcOf = (name: string) => (library[name] ? `/work/${name}-${library[name].s[Math.min(1, library[name].s.length - 1)]}.webp` : name);
+
+/** Width of the original, so artwork is never enlarged past it. */
+export const widthOf = (name: string) => library[name]?.w;
