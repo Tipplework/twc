@@ -41,23 +41,26 @@
 
   .custom-cursor {
     position: fixed;
-    width: 26px;
-    height: 26px;
+    width: 18px;
+    height: 18px;
     border-radius: 999px;
     background: #fedc00;
-    mix-blend-mode: difference;
+    box-shadow: 0 0 0 1.5px #000;
     pointer-events: none;
     z-index: 9999;
     transform: translate(-50%, -50%);
     transition:
       width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-      height 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.22s;
   }
 
   .custom-cursor[data-state="link"],
   .custom-cursor[data-state="image"] {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    box-shadow: 0 0 0 1.5px #000, inset 0 0 0 4px #fedc00, inset 0 0 0 5.5px #000;
   }
 
   @media (pointer: fine) {
