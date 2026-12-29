@@ -1,3 +1,4 @@
+import { copy } from "@/lib/cms/refresh";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useCapabilities } from "@/data/useCapabilities";
@@ -31,11 +32,11 @@ export default function Services() {
   return (
     <Shell>
       <section className="services-head paper" data-head="light">
-        <h1><span>Think it,</span> <span>make it,</span> <span>run it</span></h1>
+        <h1>From the big picture to the smallest detail.</h1>
         <div>
-          <p>TWC covers the whole of marketing, so your brand never has to be explained twice. Hire us for one label or the full year. The people who plan it also make it and run it.</p>
+          <p>One integrated team, built around what your brand needs next. The people who shape the strategy sit beside the people who design it, film it, place it and measure it, so nothing is lost on the way.</p>
           <div className="actions">
-            <a className="button is-solid" href={deck} target="_blank" rel="noopener noreferrer">{String(page?.content?.deck_label || "View our deck")}</a>
+            <a className="button is-solid" href={deck} target="_blank" rel="noopener noreferrer">{copy(page?.content?.deck_label, "View credentials")}</a>
             <button type="button" className="button" onClick={share}>{copied ? "Link copied" : String(page?.content?.share_label || "Share")}</button>
           </div>
         </div>

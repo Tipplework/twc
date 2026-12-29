@@ -50,6 +50,7 @@ export const servicesEdited = (rows: CmsService[]) =>
   rows.length !== SEED_SERVICES.size || rows.some((row) => SEED_SERVICES.get(row.title) !== row.description);
 
 const SEED_COPY = new Set([
+  "View Our Deck",
   "Our Clients",
   "We collaborate with innovative brands across various industries, helping them reach new heights with our creative solutions.",
   "What Clients Say",
@@ -124,7 +125,7 @@ export function refreshProject(project: Project): SiteProject {
     year: project.year === seed.year ? study.years : project.year,
     category: project.category === seed.category ? study.sector : project.category,
     seoTitle: !project.seoTitle || project.seoTitle === `${seed.title} | Tipple Works Co.` ? `${study.title} | Tipple Works Co.` : project.seoTitle,
-    seoDescription: !project.seoDescription || copyIsNew ? `${study.line}. ${study.scope.slice(0, 3).join(", ")} by TWC` : project.seoDescription,
+    seoDescription: !project.seoDescription || copyIsNew ? `${study.line}. ${study.scope.slice(0, 3).join(", ")} by TWC.` : project.seoDescription,
   };
 }
 

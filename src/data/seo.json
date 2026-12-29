@@ -2,12 +2,12 @@
   "origin": "https://www.tippleworks.com",
   "image": "/social/tippleworks-2027.jpg",
   "pages": {
-    "/": { "title": "Tipple Works Co. | Independent creative and marketing agency, India", "description": "TWC (Tipple Works Co.) is an independent creative and marketing agency in India: brand identity, packaging, campaigns, social media, performance, events and hospitality marketing." },
-    "/work": { "title": "Work | Tipple Works Co.", "description": "Campaigns, packaging, identities and events by TWC for SulaFest, Sula Vineyards, Paul And Mike, SPRIG, Provogue, Forbes India and more." },
-    "/services": { "title": "Services | Tipple Works Co.", "description": "What TWC does: strategy, brand identity, packaging, social media, AI-assisted production, performance and influencer marketing, events, hospitality and websites." },
-    "/about": { "title": "About | Tipple Works Co.", "description": "Meet the founders of TWC (Tipple Works Co.), see every brand we have worked with, and find out how we work as part of your team." },
-    "/contact": { "title": "Contact | Tipple Works Co.", "description": "Tell TWC about your brand, launch or event. Based in Mumbai, India." },
-    "/privacy-policy": { "title": "Privacy Policy | Tipple Works Co.", "description": "How Tipple Works Co. collects, uses and protects personal information." },
-    "/terms-of-service": { "title": "Terms of Service | Tipple Works Co.", "description": "Terms for using the Tipple Works Co. website and services." }
+    "/": {"title": "Tipple Works Co. | Independent creative and marketing company, Mumbai", "description": "TWC (Tipple Works Co.) is an independent creative and marketing company in Mumbai, working across strategy, identity, packaging, campaigns, content, events and digital."},
+    "/work": {"title": "Work | Tipple Works Co.", "description": "Brand identities, packaging, films, campaigns and events by TWC for SulaFest, Game On, Paul And Mike, Provogue, Shazé, Sula Vineyards and more."},
+    "/services": {"title": "Services | Tipple Works Co.", "description": "Strategy, identity, campaigns, content, culture, experiences and digital from one integrated team. See what TWC does and who it has done it for."},
+    "/about": {"title": "About | Tipple Works Co.", "description": "Independent by design, collaborative by nature. Meet the founders of TWC (Tipple Works Co.) and see every brand in its portfolio."},
+    "/contact": {"title": "Contact | Tipple Works Co.", "description": "Start a conversation with TWC, an independent creative and marketing company based in Mumbai, India."},
+    "/privacy-policy": {"title": "Privacy Policy | Tipple Works Co.", "description": "How Tipple Works Co. collects, uses and protects personal information."},
+    "/terms-of-service": {"title": "Terms of Service | Tipple Works Co.", "description": "Terms for using the Tipple Works Co. website and services."}
   }
 }

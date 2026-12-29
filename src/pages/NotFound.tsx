@@ -8,9 +8,9 @@ export default function NotFound() {
   return (
     <Shell invite={false}>
       <section className="missing" data-head="light" data-flat="">
-        <h1>This page isn’t here.</h1>
-        <p>The link may be old or mistyped. The work is still where you left it.</p>
-        <div className="actions"><Go to="/work" className="button is-solid">View our work</Go><Go to="/" className="button">Go to the homepage</Go></div>
+        <h1>Nothing on this page.</h1>
+        <p>The link may be old or mistyped. The work is a better place to start.</p>
+        <div className="actions"><Go to="/work" className="button is-solid">View our work</Go><Go to="/" className="button">Return home</Go></div>
       </section>
     </Shell>
   );

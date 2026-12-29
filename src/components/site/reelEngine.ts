@@ -26,7 +26,7 @@ export function createReel({ canvas, shots, pointer, onChange, onReady }: Option
 
   const load = (index: number) => (cache[index] ??= new Promise<Loaded>((resolve, reject) => {
     const shot = shots[index];
-    if (shot.film) {
+    if (shot.film && !(tall && shot.tallStill)) {
       const video = document.createElement("video");
       Object.assign(video, { muted: true, loop: true, playsInline: true, preload: "auto", src: `/film/${shot.film}${tall ? "-tall" : ""}.mp4` });
       const texture = new Texture(gl, { generateMipmaps: false });

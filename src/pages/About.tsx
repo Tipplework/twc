@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { ClientWall } from "@/components/site/ClientWall";
 import { Shell } from "@/components/site/Shell";
 import { fallbackSettings, fallbackTeam } from "@/lib/cms/fallback";
+import { Sentences } from "@/components/site/Sentences";
 import { copy } from "@/lib/cms/refresh";
 import { usePage, usePageSeo, useSiteSettings, useTeam } from "@/lib/cms/usePublic";
 import { gsap, useGSAP } from "@/lib/motion";
@@ -31,7 +32,7 @@ gsap.from(".founder-photo", { yPercent: (index) => [12, 0, 22][index] ?? 12, eas
     <Shell>
       <div ref={root}>
         <section className="about-head paper" data-head="light">
-          <h1>{copy(content.headline, "TWC works like part of your team.")}</h1>
+          <h1><Sentences>{copy(content.headline, "Independent by design. Collaborative by nature.")}</Sentences></h1>
         </section>
         <section className="founders paper" data-head="light">
           <h2 className="sr-only">Founders</h2>
@@ -48,14 +49,14 @@ gsap.from(".founder-photo", { yPercent: (index) => [12, 0, 22][index] ?? 12, eas
           </ul>
         </section>
         <section className="about-text paper" data-head="light">
-          <div><h2>{copy(content.philosophy_heading, "Creative comes first")}</h2><p>{copy(content.philosophy, "TWC is an independent agency, run by the three people above. We grew up on wine, food and hospitality, where people decide with their senses. That is still how we judge work, whether it’s a chocolate bar, a suitcase, a camera or a music festival.")}</p></div>
-          <div><h2>{copy(content.how_heading, "We stay close")}</h2><p>{copy(content.how, "Some clients hand us a single label. Others, like Sula Vineyards and Paul And Mike, have handed us the whole year since 2022. Either way, you talk to the people doing the work, and we learn your business well enough to argue with you about it.")}</p></div>
+          <div><h2>{copy(content.philosophy_heading, "We answer to the work")}</h2><p>{copy(content.philosophy, "TWC is an independent creative and marketing company in Mumbai, led by its three founders. There is no holding company upstairs and no house style to defend. We learned our craft in wine, food and hospitality, where people decide with their senses, and we still judge an idea by whether anyone would feel it.")}</p></div>
+          <div><h2>{copy(content.how_heading, "A seat at your table")}</h2><p>{copy(content.how, "We work as an extension of our clients’ marketing teams. That can mean one label, a launch or the entire year, as it has with Sula Vineyards and Paul And Mike since 2022. You speak to the people making the work, and we learn the business well enough to have a point of view on it.")}</p></div>
         </section>
         <ClientWall />
         <section className="join" data-head="dark" data-flat="">
-          <h2>{copy(content.join_heading, "Want to work here?")}</h2>
-          <p>{copy(content.join_body, "Send us something you made and are proud of.")}</p>
-          <a className="button" href={`mailto:${settings.careers_email}`}>{copy(content.join_label, "Email your work")}</a>
+          <h2>{copy(content.join_heading, "Bring your point of view.")}</h2>
+          <p>{copy(content.join_body, "We are always glad to meet designers, writers, strategists and producers. Send one thing you made and tell us why it matters.")}</p>
+          <a className="button" href={`mailto:${settings.careers_email}`}>{copy(content.join_label, "Send your work")}</a>
         </section>
       </div>
     </Shell>

@@ -18,7 +18,7 @@ export default function Work() {
   return (
     <Shell>
       <section className="work-page" data-head="dark">
-        <div className="work-head"><h1>{copy(page?.content?.heading, "Selected work")}</h1>
+        <div className="work-head"><h1>{copy(page?.content?.heading, "Ideas made real.")}</h1>
         <div className="filters" role="group" aria-label="Filter work by industry">
           {filters.map((name) => <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}</button>)}
         </div></div>

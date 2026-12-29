@@ -23,8 +23,8 @@ export default function Contact() {
     <Shell invite={false}>
       <section className="contact" data-head="light" data-flat="">
         <div className="contact-lead">
-          <h1>{copy(page?.content?.headline, "Let’s talk")}</h1>
-          <p>{copy(page?.content?.intro, "Tell us what you are launching, fixing or dreaming up.")}</p>
+          <h1>{copy(page?.content?.headline, "Let’s make something worth talking about.")}</h1>
+          <p>{copy(page?.content?.intro, "A new brand, a stubborn problem or an idea that will not leave you alone. Tell us where you are and we will take it from there.")}</p>
           <address>
             <a href={`mailto:${settings.email}`}>{settings.email}</a>
             <a href={settings.phone_href}>{settings.phone}</a>
@@ -36,8 +36,8 @@ export default function Contact() {
           <label htmlFor="name">Your name</label><input id="name" name="name" type="text" autoComplete="name" />
           <label htmlFor="email">Email</label><input id="email" name="email" type="email" required autoComplete="email" />
           <label htmlFor="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autoComplete="tel" />
-          <label htmlFor="message">What are you working on?</label><textarea id="message" name="message" required rows={4} />
-          <button type="submit" className="button is-solid">Write the email</button>
+          <label htmlFor="message">What’s on your mind?</label><textarea id="message" name="message" required rows={4} />
+          <button type="submit" className="button is-solid">Prepare email</button>
           <p role="status">{sent ? `Your email app should now be open with the message ready to send. If it isn’t, write to ${settings.email}.` : "This opens your email app with the message filled in."}</p>
         </form>
       </section>

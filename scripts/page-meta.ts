@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
 import { caseStudies, tilePhotos, workOrder } from "../src/data/caseStudies";
+import { reel } from "../src/data/reel";
 import media from "../src/data/media.json";
 import seo from "../src/data/seo.json";
 
@@ -46,15 +47,16 @@ export function pageMeta(): Plugin {
       const shell = fs.readFileSync(path.join(dist, "index.html"), "utf8");
       const pages: Record<string, Page> = {};
       for (const [route, page] of Object.entries(seo.pages)) pages[route] = { ...page, image: seo.image };
-      pages["/"].preload = preload("film-game-on").replace("<link ", '<link media="(min-aspect-ratio: 4/5)" ') + `\n    <link rel="preload" as="image" fetchpriority="high" media="(max-aspect-ratio: 4/5)" href="/work/film-game-on-tall-640.webp" />`;
+      pages["/"].preload = preload(reel[0].still).replace("<link ", '<link media="(min-aspect-ratio: 4/5)" ') + `\n    <link rel="preload" as="image" fetchpriority="high" media="(max-aspect-ratio: 4/5)" href="/work/${reel[0].tall}-640.webp" />`;
       pages["/work"].preload = preload(tilePhotos[workOrder[0]].image, "(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 34vw");
       for (const slug of workOrder) {
         const study = caseStudies[slug];
         pages[`/project/${slug}`] = {
           title: `${study.title} | Tipple Works Co.`,
-          description: `${study.line}. ${study.scope.slice(0, 3).join(", ")} by TWC`,
+          description: `${study.line}. ${study.scope.slice(0, 3).join(", ")} by TWC.`,
           image: seo.image,
-          preload: study.discs ? undefined : preload(study.film ? `film-${study.film}` : study.cover, "(max-width: 900px) 100vw, 58vw"),
+          preload: study.discs ? undefined : study.pair ? preload(study.cover, "50vw") : !study.film ? preload(study.cover)
+            : preload(study.cover).replace("<link ", '<link media="(min-aspect-ratio: 4/5)" ') + `\n    <link rel="preload" as="image" fetchpriority="high" media="(max-aspect-ratio: 4/5)" href="/work/${study.cover}-tall-640.webp" />`,
         };
       }
       for (const [route, page] of Object.entries(pages)) {

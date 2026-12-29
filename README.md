@@ -37,8 +37,10 @@ Create the project in the admin. It gets a page, a tile on Work and any gallery 
 For an art-directed page, add an entry under the same slug in `src/data/caseStudies.ts`. An entry here appears even without a project in the admin.
 
 - `colour` is the page's background and text colour.
-- `cover` and `plates` name images in `src/data/media.json`. Give small artwork a `field` colour so it is shown at its own size.
-- `film` names a clip in `public/film/`.
+- Write `brief`, `thinking`, `expression` and `execution` for that client only. Use facts from the work history.
+- `cover` opens the page. Add `film` to play a clip over it, `pair` for two upright images, or `whole` for artwork that must not be cropped.
+- `lead`, `board`, `made`, `films` and `out` fill the page in that order. Each inner list is one row, and rows never crop. Use `film:name` for a clip in `public/film/`; it needs a still called `film-name`.
+- Images are named in `src/data/media.json`. Describe each one in `src/data/workAlts.ts`. Small artwork also needs a colour there, so it is shown at its own size.
 - `homeFeatured` sets the homepage grid (nine projects). Choosing different featured projects in the admin overrides it.
 - `workOrder` sets the Work page order.
 
@@ -48,7 +50,7 @@ State results only when the client has confirmed them.
 
 ## Change the homepage reel
 
-`src/data/reel.ts` lists the shots in order, with a wide and a tall image each and an optional film. Films need a wide and a tall version, no sound, and ideally less than 3 MB.
+`src/data/reel.ts` lists the shots in order, with a wide and a tall image each and an optional film. `what` is the short label beside the project name. Films need no sound, a wide and a tall version, and ideally less than 3 MB. Set `tallStill` to show phones the photo instead. Keep `seconds` shorter than the film.
 
 ## Add images
 

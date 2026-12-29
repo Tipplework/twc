@@ -22,7 +22,7 @@ export function ClientStrip() {
   if (!sectionVisible(section)) return null;
   return (
     <section className="strip paper" data-head="light">
-      <div className="strip-head"><h2>{copy(section?.heading, "Our clients")}</h2><Go to="/about#clients" className="button">See all clients</Go></div>
+      <div className="strip-head"><div><h2>{copy(section?.heading, "In good company.")}</h2><p>{copy(section?.body, "A growing portfolio of ambitious brands across hospitality, beverages, food, lifestyle, luxury, wellness and technology.")}</p></div><Go to="/about#clients" className="button">View all clients</Go></div>
       <ul>{chosen.map((client) => <li key={client.id}><Mark client={client} /></li>)}</ul>
     </section>
   );
@@ -41,7 +41,7 @@ export function ClientWall() {
     <section className="wall" id="clients" data-head="dark">
       <div className="wall-head">
         <h2>{`${count}+ brands`}</h2>
-        <p>Wineries, resorts, restaurants, chocolate, luggage, cameras and more. Some gave TWC the year, some a single label.</p>
+        <p>Some have been with us for years. Others came for a single label. Every one of them is here.</p>
       </div>
       <div className="wall-tools">
         <div className="filters" role="group" aria-label="Filter brands by industry">

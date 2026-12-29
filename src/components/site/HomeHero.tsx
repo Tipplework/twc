@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { caseStudies } from "@/data/caseStudies";
 import { reel } from "@/data/reel";
 import { gsap, reducedMotion, useGSAP } from "@/lib/motion";
-import { lightConnection } from "./Film";
+import { workAlts } from "@/data/workAlts";
+import { lightConnection, UPRIGHT } from "./Film";
 import { Go } from "./Transition";
 import { Pic } from "./Pic";
 import type { Reel } from "./reelEngine";
@@ -18,7 +19,7 @@ const hasGraphics = () => {
   } catch { return false; }
 };
 
-export function HomeHero({ headline }: { headline: string[] }) {
+export function HomeHero({ headline, intro }: { headline: string[]; intro: string }) {
   const root = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<Reel | null>(null);
@@ -63,8 +64,8 @@ export function HomeHero({ headline }: { headline: string[] }) {
       <div className="hero-frame">
         <div className="hero-still">
           <picture>
-            <source media="(max-aspect-ratio: 4/5)" srcSet={`/work/${shot.tall}-640.webp`} />
-            <Pic name={shot.still} alt={study.coverAlt} eager />
+            <source media={UPRIGHT} srcSet={`/work/${shot.tall}-640.webp`} />
+            <Pic name={shot.still} alt={workAlts[shot.still]} eager />
           </picture>
         </div>
         <canvas ref={canvas} className={live ? "is-live" : ""} aria-hidden="true" />
@@ -72,10 +73,10 @@ export function HomeHero({ headline }: { headline: string[] }) {
       <div className="hero-foot">
         <h1 aria-label={headline.join(" ")}>{headline.map((line) => <span className="mask" key={line} aria-hidden="true"><span className="line">{line}</span></span>)}</h1>
         <div className="hero-side">
-          <p>Your extended marketing team.</p>
+          <p>{intro}</p>
           <div className="actions"><Go to="/work" className="button is-light">View our work</Go><Go to="/contact" className="button">Let’s talk</Go></div>
           <div className="hero-reel">
-            <Go to={`/project/${shot.slug}`} className="hero-now">{study.title}</Go>
+            <Go to={`/project/${shot.slug}`} className="hero-now"><b>{study.title}</b><span>{shot.what}</span></Go>
             <div role="group" aria-label="Choose a campaign">
               {reel.map((item, at) => <button key={item.slug} type="button" aria-label={`Show ${caseStudies[item.slug].title}`} aria-pressed={at === index} onClick={(event) => show(at, event)}><i className={`dot-${at % 3}`} /></button>)}
             </div>

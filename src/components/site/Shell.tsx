@@ -121,8 +121,8 @@ function Footer({ invite }: { invite: boolean }) {
       {invite && (
         <Go to="/contact" className="close" data-head="light" data-flat="">
           <span className="close-discs" aria-hidden="true"><i className="close-disc" /><i className="close-disc" /></span>
-          <span className="close-text">Let’s talk</span>
-          <span className="close-note">Tell us what you’re launching, fixing or dreaming up.</span>
+          <span className="close-text">Let’s make something worth talking about.</span>
+          <span className="close-note">Start a conversation</span>
         </Go>
       )}
       <div className="foot" data-head="dark">

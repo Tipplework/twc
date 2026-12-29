@@ -1,8 +1,8 @@
 import type { PointerEvent } from "react";
-import { brands, logoSize } from "@/data/brands";
+import { logoSize } from "@/data/brands";
 import { logoInCover, tilePhotos } from "@/data/caseStudies";
 import type { SiteProject } from "@/lib/cms/refresh";
-import { logoWidth } from "./logo";
+import { clientLogo, logoWidth } from "./logo";
 import { Pic } from "./Pic";
 import { Go } from "./Transition";
 
@@ -14,13 +14,6 @@ const aim = (event: PointerEvent<HTMLElement>) => {
   event.currentTarget.style.setProperty("--x", `${event.clientX - box.left}px`);
   event.currentTarget.style.setProperty("--y", `${event.clientY - box.top}px`);
 };
-
-function clientLogo(slug: string) {
-  const owned = brands.filter((brand) => brand.caseStudy === slug && brand.logo);
-  // The wine label shares its mark with the resort.
-  if (slug === "thesourcewines") return "the-source" as const;
-  return (owned.find((brand) => brand.id === slug) ?? owned[0])?.logo;
-}
 
 /** A client's logo over their work. A circle opens on hover to show the photo clean. */
 export function WorkTile({ project, eager, heading: Heading = "h3", caption = true }: Props) {
