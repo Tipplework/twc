@@ -63,15 +63,16 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				tipple: {
-					yellow: '#FFC700',
-					red: '#FF3D00',
-					purple: '#8A2BE2'
+					yellow: '#FEDC00',
+					orange: '#F47A20',
+					red: '#F47A20',
+					purple: '#774B9E'
 				}
 			},
 			fontFamily: {
-				sans: ['"Schibsted Grotesk"', 'Inter', 'sans-serif'],
-				serif: ['"Times New Roman"', 'Times', 'serif'],
-				display: ['"Schibsted Grotesk"', 'Inter', 'sans-serif']
+				sans: ['"Inter Variable"', 'Inter', 'sans-serif'],
+				serif: ['"Playfair Display Variable"', 'Georgia', 'serif'],
+				display: ['"Playfair Display Variable"', 'Georgia', 'serif']
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

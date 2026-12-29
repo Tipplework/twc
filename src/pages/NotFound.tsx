@@ -1,35 +1,17 @@
-import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
-import { Navbar } from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { CustomCursor } from "@/components/CustomCursor";
+import { Shell } from "@/components/site/Shell";
+import { Go } from "@/components/site/Transition";
+import { applySeo } from "@/lib/cms/usePublic";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    document.title = "Page Not Found | Tipple Works Co.";
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+export default function NotFound() {
+  useEffect(() => applySeo({ title: "Page not found | Tipple Works Co.", description: "This page does not exist.", canonical: "https://www.tippleworks.com/", indexable: false }), []);
   return (
-    <div className="bg-black text-white min-h-screen">
-      <CustomCursor />
-      <Navbar />
-      <main className="pt-32 pb-20 px-6 md:px-10">
-        <img src="/twc-logo.png" alt="Tipple Works Co." className="w-[200px] max-w-[70vw] h-auto mb-8" />
-        <h1 className="twc-h1 mb-4">404</h1>
-        <p className="twc-body text-white/60 mb-10">The page you're looking for doesn't exist</p>
-        <Link
-          to="/"
-          className="inline-flex items-center px-8 py-3.5 bg-white text-black rounded-full transition-transform duration-500 hover:scale-[1.02]"
-        >
-          Return to Home
-        </Link>
-      </main>
-      <Footer />
-    </div>
+    <Shell invite={false}>
+      <section className="missing" data-head="dark">
+        <h1>This page isn’t here.</h1>
+        <p>The link may be old or mistyped. The work is still where you left it.</p>
+        <div className="actions"><Go to="/work" className="button is-light">View our work</Go><Go to="/" className="button">Go to the homepage</Go></div>
+      </section>
+    </Shell>
   );
-};
-
-export default NotFound;
+}

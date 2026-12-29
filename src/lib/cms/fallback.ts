@@ -5,7 +5,7 @@ export const fallbackSettings: SiteSettings = {
   site_name: "Tipple Works Co.",
   phone: "+91 9136291606",
   phone_href: "tel:+919810035669",
-  email: "srishti.bhatia@tippeworks.com",
+  email: "srishti.bhatia@tippleworks.com",
   about_email: "srishti.bhatia@tippleworks.com",
   careers_email: "rohandhirwani@tippleworks.com",
   admin_email: "admin@tippleworks.com",

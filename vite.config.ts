@@ -1,22 +1,17 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import { pageMeta } from './scripts/page-meta';
 
-// Optional: Only load componentTarget in dev
-// import componentTarget from 'lovable-targets';
-
-export default defineConfig(({ mode }) => ({
+export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 8080,
   },
-  plugins: [
-    react(),
-    // ...(mode === 'development' && componentTarget ? [componentTarget()] : []),
-  ],
+  plugins: [react(), pageMeta()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
     },
   },
-}));
+});

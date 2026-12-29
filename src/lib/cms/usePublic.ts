@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import seoDefaults from "@/data/seo.json";
+import { buildWall, realTestimonials, refreshProject, refreshSeo, refreshSettings, refreshTeam, servicesEdited } from "@/lib/cms/refresh";
 import { projectData, type Project } from "@/lib/projectData";
 import {
   getClients,
@@ -17,7 +19,6 @@ import {
   type CmsNavLink,
   type CmsPage,
   type CmsSection,
-  type CmsSeo,
   type CmsService,
   type CmsTeamMember,
   type CmsTestimonial,
@@ -49,24 +50,25 @@ export function useProjects(fallback: Project[] = projectData) {
       live = false;
     };
   }, []);
-  return projects;
+  return useMemo(() => projects.map(refreshProject), [projects]);
 }
 
-export function useFeaturedProjects() {
-  const local = projectData.filter((project) =>
-    ["sula-fest", "provogue", "paul-and-mike", "sula-vineyards", "zomato", "forbes-w-power"].includes(project.slug)
-  );
-  const [projects, setProjects] = useState(local);
+const SEED_FEATURED = "sula-fest,zomato,provogue,paul-and-mike,forbes-w-power,sula-vineyards";
+
+/** Slugs chosen in the admin, or null while the featured list is still the original seed. */
+export function useFeaturedOverride() {
+  const [slugs, setSlugs] = useState<string[] | null>(null);
   useEffect(() => {
     let live = true;
     getFeaturedProjects().then((rows) => {
-      if (live && rows?.length) setProjects(rows);
+      const next = rows?.map((row) => row.slug) || [];
+      if (live && next.length && next.join() !== SEED_FEATURED) setSlugs(next);
     });
     return () => {
       live = false;
     };
   }, []);
-  return projects;
+  return slugs;
 }
 
 export function useProject(slug: string | undefined, preview: boolean) {
@@ -101,23 +103,30 @@ export function useProject(slug: string | undefined, preview: boolean) {
     };
   }, [slug, preview]);
 
-  return { project, next, missing };
+  return {
+    project: useMemo(() => project && refreshProject(project), [project]),
+    next: useMemo(() => next && refreshProject(next), [next]),
+    missing,
+  };
 }
 
-export function useClients<T extends { id: string | number; name: string; image: string; category: string; slug?: string | null }>(fallback: T[]) {
-  return (useAsync(getClients) as unknown as T[] | null) ?? fallback;
+export function useClientWall() {
+  const rows = useAsync(getClients) as CmsClient[] | null;
+  return useMemo(() => buildWall(rows), [rows]);
 }
 
-export function useTestimonials(fallback: CmsTestimonial[]) {
-  return useAsync(getTestimonials) ?? fallback;
+export function useTestimonials() {
+  const rows = useAsync(getTestimonials) as CmsTestimonial[] | null;
+  return useMemo(() => realTestimonials(rows || []), [rows]);
 }
 
+/** Services from the admin, or null while they are still the original seed. */
 export function useServices() {
   const [services, setServices] = useState<CmsService[] | null>(null);
   useEffect(() => {
     let live = true;
     getServices().then((rows) => {
-      if (live && rows?.length) setServices(rows);
+      if (live && rows?.length && servicesEdited(rows)) setServices(rows);
     });
     return () => {
       live = false;
@@ -127,11 +136,13 @@ export function useServices() {
 }
 
 export function useTeam(fallback: CmsTeamMember[]) {
-  return useAsync(getTeam) ?? fallback;
+  const team = useAsync(getTeam) ?? fallback;
+  return useMemo(() => refreshTeam(team), [team]);
 }
 
 export function useSiteSettings(fallback: SiteSettings) {
-  return useAsync(getSiteSettings) ?? fallback;
+  const settings = useAsync(getSiteSettings) ?? fallback;
+  return useMemo(() => refreshSettings(settings), [settings]);
 }
 
 export function useNav(placement: "header" | "footer" | "legal", fallback: CmsNavLink[]) {
@@ -177,34 +188,49 @@ export function useHomepageSection(key: string): CmsSection | null {
   return section;
 }
 
-export function usePageSeo(path: string) {
-  const [seo, setSeo] = useState<CmsSeo | null>(null);
+type Seo = { title: string; description: string; canonical: string; image?: string | null; indexable?: boolean };
+
+export function applySeo({ title, description, canonical, image, indexable = true }: Seo) {
+  document.title = title;
+  setMeta("description", description);
+  setMeta("og:title", title, true);
+  setMeta("og:description", description, true);
+  setMeta("og:url", canonical, true);
+  setMeta("twitter:title", title);
+  setMeta("twitter:description", description);
+  const picture = new URL(image || seoDefaults.image, seoDefaults.origin).href;
+  setMeta("og:image", picture, true);
+  setMeta("twitter:image", picture);
+  setMeta("robots", indexable ? "index,follow" : "noindex,nofollow");
+  let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement("link");
+    link.rel = "canonical";
+    document.head.appendChild(link);
+  }
+  link.href = canonical;
+}
+
+export function usePageSeo(path: keyof typeof seoDefaults.pages) {
   useEffect(() => {
     let live = true;
-    getPageSeo(path).then((row) => {
-      if (!live || !row) return;
-      setSeo(row);
-      if (row.title) document.title = row.title;
-      setMeta("description", row.description);
-      setMeta("og:title", row.title, true);
-      setMeta("og:description", row.description, true);
-      if (row.og_image) setMeta("og:image", row.og_image, true);
-      if (row.canonical) {
-        let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-        if (!link) {
-          link = document.createElement("link");
-          link.rel = "canonical";
-          document.head.appendChild(link);
-        }
-        link.href = row.canonical;
-      }
-      setMeta("robots", row.indexable ? "index,follow" : "noindex,nofollow");
+    const base = { ...seoDefaults.pages[path], canonical: seoDefaults.origin + path };
+    applySeo(base);
+    getPageSeo(path).then((found) => {
+      if (!live || !found) return;
+      const row = refreshSeo(found);
+      applySeo({
+        title: row.title || base.title,
+        description: row.description || base.description,
+        canonical: row.canonical || base.canonical,
+        image: row.og_image,
+        indexable: row.indexable,
+      });
     });
     return () => {
       live = false;
     };
   }, [path]);
-  return seo;
 }
 
 function setMeta(name: string, content: string | null, property = false) {

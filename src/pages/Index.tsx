@@ -1,72 +1,54 @@
-import FloatingSocials from "@/components/FloatingSocials";
-import { useEffect } from "react";
-import { Navbar } from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { Testimonials } from "@/components/Testimonials";
-import { ServicesAccordion } from "@/components/ServicesAccordion";
-import { Clients } from "@/components/Clients";
-import { FeaturedProjects } from "@/components/FeaturedProjects";
-import { CustomCursor } from "@/components/CustomCursor";
-import { useHomepageSection, usePageSeo } from "@/lib/cms/usePublic";
+import { useMemo } from "react";
+import { CapabilityList } from "@/components/site/CapabilityList";
+import { ClientWall } from "@/components/site/ClientWall";
+import { HomeHero } from "@/components/site/HomeHero";
+import { Shell } from "@/components/site/Shell";
+import { Go } from "@/components/site/Transition";
+import { WorkStack } from "@/components/site/WorkStack";
+import { WorkTile } from "@/components/site/WorkTile";
+import { homeFeatured, homeGallery } from "@/data/caseStudies";
+import { copy, sectionVisible, type SiteProject } from "@/lib/cms/refresh";
+import { useFeaturedOverride, useHomepageSection, usePageSeo, useProjects, useTestimonials } from "@/lib/cms/usePublic";
+import { reducedMotion } from "@/lib/motion";
 
-const Index = () => {
-  const hero = useHomepageSection("hero");
+export default function Index() {
   usePageSeo("/");
-  useEffect(() => {
-    document.title = "Tipple Works Co. | Creative Marketing Agency";
-  }, []);
-  const showCircles = !hero || hero.settings.circles !== false;
-  const intensity = typeof hero?.settings.intensity === "number" ? hero.settings.intensity : undefined;
-  const logo = typeof hero?.settings.logo === "string" && hero.settings.logo ? hero.settings.logo : "/twc-logo.png";
+  const hero = useHomepageSection("hero");
+  const featuredSection = useHomepageSection("featured");
+  const quotesSection = useHomepageSection("testimonials");
+  const projects = useProjects();
+  const chosen = useFeaturedOverride();
+  const quotes = useTestimonials();
+
+  const pick = useMemo(() => {
+    const bySlug = new Map(projects.map((project) => [project.slug, project]));
+    return (slugs: string[]) => slugs.map((slug) => bySlug.get(slug)).filter((project): project is SiteProject => Boolean(project));
+  }, [projects]);
+  // Without the scroll sequence SulaFest needs a panel of its own.
+  const lead = chosen ? chosen.filter((slug) => slug !== "sula-fest").slice(0, 5) : homeFeatured;
+  const stack = pick(reducedMotion() ? ["sula-fest", ...lead] : lead);
+  const gallery = pick(homeGallery.filter((slug) => !lead.includes(slug)));
 
   return (
-    <div className="bg-white text-black min-h-screen">
-      <Navbar />
-      <CustomCursor />
-
-      <main>
-        <div
-          className="relative min-h-screen bg-black flex items-center justify-center overflow-hidden"
-          onPointerMove={(event) => {
-            if (!window.matchMedia("(pointer: fine)").matches) return;
-            const bounds = event.currentTarget.getBoundingClientRect();
-            event.currentTarget.style.setProperty("--px", String((event.clientX - bounds.left) / bounds.width - 0.5));
-            event.currentTarget.style.setProperty("--py", String((event.clientY - bounds.top) / bounds.height - 0.5));
-          }}
-          onPointerLeave={(event) => {
-            event.currentTarget.style.setProperty("--px", "0");
-            event.currentTarget.style.setProperty("--py", "0");
-          }}
-        >
-          {showCircles && (
-            <div className="absolute inset-0" aria-hidden>
-              <span className="hero-disc hero-disc-y" style={intensity == null ? undefined : { opacity: intensity }} />
-              <span className="hero-disc hero-disc-r" style={intensity == null ? undefined : { opacity: intensity }} />
-              <span className="hero-disc hero-disc-p" style={intensity == null ? undefined : { opacity: intensity }} />
-            </div>
-          )}
-          <img
-            src={logo}
-            alt="Tipple Works Co."
-            className="relative z-10 w-[280px] md:w-[380px] lg:w-[480px] max-w-[86vw] h-auto"
-          />
-          <div className="absolute bottom-0 left-0 right-0 z-10 flex h-1.5">
-            <div className="flex-1 bg-tipple-yellow"></div>
-            <div className="flex-1 bg-tipple-red"></div>
-            <div className="flex-1 bg-tipple-purple"></div>
-          </div>
+    <Shell>
+      <HomeHero headline={["Good work.", "Great brands."]} circles={hero?.settings.circles !== false} />
+      {sectionVisible(featuredSection) && <WorkStack projects={stack} />}
+      <section className="gallery paper" data-head="light">
+        <div className="gallery-head">
+          <h2>Your extended marketing team</h2>
+          <p>Tipple Works Co. is an independent, creative-first marketing and design agency. Strategy, design, content, media and events sit in one room, and we work as part of yours.</p>
         </div>
-
-        <FeaturedProjects />
-        <Clients />
-        <Testimonials />
-        <ServicesAccordion />
-      </main>
-
-      <FloatingSocials />
-      <Footer />
-    </div>
+        <div className="gallery-grid">{gallery.map((project) => <WorkTile key={project.slug} project={project} />)}</div>
+        <Go to="/work" className="button is-dark">See all work</Go>
+      </section>
+      <ClientWall />
+      {sectionVisible(quotesSection) && quotes.length > 0 && (
+        <section className="quotes paper" data-head="light">
+          <h2>{copy(quotesSection?.heading, "What clients say")}</h2>
+          {quotes.map((quote) => <figure key={quote.id}><blockquote>{quote.quote}</blockquote><figcaption>{quote.author}, {quote.position}, {quote.company}</figcaption></figure>)}
+        </section>
+      )}
+      <CapabilityList />
+    </Shell>
   );
-};
-
-export default Index;
+}

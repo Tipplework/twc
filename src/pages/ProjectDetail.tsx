@@ -1,257 +1,121 @@
-import { Link, useLocation, useParams } from "react-router-dom";
-import { useProject } from "@/lib/cms/usePublic";
-import { Navbar } from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { CustomCursor } from "@/components/CustomCursor";
-import {
-  formatProjectCopy,
-  galleryPlates,
-  isUsableVideo,
-  plateWidth,
-  type GalleryPlate,
-} from "@/lib/projectPresentation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-
-const COLLAPSED_LINES = 6;
-
-function ProjectHero({ src, alt }: { src: string; alt: string }) {
-  const [ratio, setRatio] = useState<number | null>(null);
-  const tall = ratio !== null && ratio < 0.85;
-
-  return (
-    <img
-      src={src}
-      alt={alt}
-      onLoad={(event) => {
-        const img = event.currentTarget;
-        if (img.naturalHeight) setRatio(img.naturalWidth / img.naturalHeight);
-      }}
-      className={
-        tall
-          ? "project-fade mx-auto h-auto w-auto max-h-[680px] max-w-full object-contain"
-          : "project-fade mx-auto h-auto w-full max-h-[680px] object-contain"
-      }
-    />
-  );
-}
-
-function ProjectCopy({ text }: { text: string }) {
-  const copy = formatProjectCopy(text);
-  const ref = useRef<HTMLParagraphElement>(null);
-  const [open, setOpen] = useState(false);
-  const [fullHeight, setFullHeight] = useState(0);
-  const [collapsedHeight, setCollapsedHeight] = useState(0);
-  const [needsToggle, setNeedsToggle] = useState(false);
-
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const measure = () => {
-      const line = parseFloat(getComputedStyle(el).lineHeight) || 28;
-      const collapsed = line * COLLAPSED_LINES;
-      const previous = el.style.maxHeight;
-      el.style.maxHeight = "none";
-      const full = el.scrollHeight;
-      el.style.maxHeight = previous;
-      setCollapsedHeight(collapsed);
-      setFullHeight(full);
-      setNeedsToggle(full > collapsed + 4);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [copy]);
-
-  return (
-    <div>
-      <p
-        ref={ref}
-        className="twc-body text-black/70"
-        style={
-          needsToggle
-            ? {
-                maxHeight: open ? fullHeight : collapsedHeight,
-                overflow: "hidden",
-                transition: "max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1)",
-              }
-            : undefined
-        }
-      >
-        {copy}
-      </p>
-      {needsToggle && (
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          className="mt-6 inline-block bg-tipple-red text-white text-sm py-2 px-5 rounded-full transition-colors duration-300 hover:bg-[#e43700]"
-        >
-          {open ? "Read Less" : "Read More"}
-        </button>
-      )}
-    </div>
-  );
-}
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useParams } from "react-router-dom";
+import NotFound from "./NotFound";
+import { Pic, ratioOf } from "@/components/site/Pic";
+import { Shell } from "@/components/site/Shell";
+import { Go } from "@/components/site/Transition";
+import { WorkTile } from "@/components/site/WorkTile";
+import { isSeedGallery } from "@/lib/cms/refresh";
+import { applySeo, useProject, useProjects } from "@/lib/cms/usePublic";
+import { gsap, useGSAP } from "@/lib/motion";
+import { formatProjectCopy, galleryPlates, isUsableVideo } from "@/lib/projectPresentation";
 
 function ShareProject({ title }: { title: string }) {
   const [copied, setCopied] = useState(false);
-
   useEffect(() => {
     if (!copied) return;
     const timer = window.setTimeout(() => setCopied(false), 2000);
     return () => window.clearTimeout(timer);
   }, [copied]);
-
   const share = async () => {
     const url = window.location.href;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title, url });
-        return;
-      } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-      }
-    }
     try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
+      if (navigator.share) await navigator.share({ title, url });
+      else { await navigator.clipboard.writeText(url); setCopied(true); }
+    } catch { /* The visitor closed the share sheet. */ }
   };
-
-  return (
-    <button
-      type="button"
-      onClick={share}
-      className="inline-block border border-black/15 px-4 py-2 text-sm rounded-full text-black/55 hover:text-black transition-colors"
-    >
-      {copied ? "Link copied" : "Share this Project"}
-    </button>
-  );
-}
-
-function GalleryImage({ plate, alt }: { plate: GalleryPlate; alt: string }) {
-  const [ratio, setRatio] = useState<number | null>(null);
-
-  return (
-    <figure className={`mx-auto w-full ${ratio ? plateWidth(ratio) : "max-w-[1120px]"}`}>
-      <img
-        src={plate.src}
-        alt={alt}
-        loading="lazy"
-        onLoad={(event) => {
-          const img = event.currentTarget;
-          if (img.naturalHeight) setRatio(img.naturalWidth / img.naturalHeight);
-        }}
-        className={`h-auto w-full object-contain transition-opacity duration-700 ${ratio ? "opacity-100" : "opacity-0"}`}
-      />
-      {plate.caption ? <figcaption className="twc-micro mt-4 text-black/45">{plate.caption}</figcaption> : null}
-    </figure>
-  );
+  return <button type="button" onClick={share} className="button is-dark">{copied ? "Link copied" : "Share this project"}</button>;
 }
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
   const preview = new URLSearchParams(useLocation().search).get("preview") === "1";
   const { project, next, missing } = useProject(slug, preview);
+  const all = useProjects();
+  const root = useRef<HTMLDivElement>(null);
+  const related = useMemo(
+    () => all.filter((item) => item.slug !== project?.slug && item.slug !== next?.slug && item.category === project?.category).slice(0, 2),
+    [all, project, next]
+  );
 
   useEffect(() => {
-    if (project?.seoTitle) document.title = project.seoTitle;
-    if (project?.seoDescription) {
-      const tag = document.head.querySelector('meta[name="description"]');
-      if (tag) tag.setAttribute("content", project.seoDescription);
-    }
-  }, [project?.seoTitle, project?.seoDescription]);
+    if (!project) return;
+    applySeo({
+      title: project.seoTitle || `${project.title} | Tipple Works Co.`,
+      description: project.seoDescription || project.description || "",
+      canonical: `https://www.tippleworks.com/project/${project.slug}`,
+      image: project.study && project.coverIsNew ? `/work/${project.study.cover}-1200.webp` : project.image,
+      indexable: !preview,
+    });
+  }, [project, preview]);
 
-  if (!project || missing) {
-    return (
-      <div className="bg-white text-black min-h-screen">
-        <Navbar />
-        <CustomCursor />
-        <main className="px-6 md:px-10 pt-36 pb-24">
-          <h1 className="twc-heading">Project not found</h1>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
+  useGSAP(() => {
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(".case-cover", { clipPath: "circle(14% at 50% 55%)" }, { clipPath: "circle(100% at 50% 55%)", duration: 1.3, delay: 0.15, ease: "power3.inOut" });
+      gsap.from(".case-title .rise", { yPercent: 110, duration: 1, delay: 0.2 });
+    });
+  }, { scope: root, dependencies: [project?.slug], revertOnUpdate: true });
 
-  const plates = galleryPlates(project.gallery);
-  const showVideo = isUsableVideo(project.videoUrl, project.videoConfirmed);
+  if (!project || missing) return <NotFound />;
+
+  const { study } = project;
+  const fresh = Boolean(study && project.copyIsNew);
+  const seedGallery = isSeedGallery(project);
+  const plates = study && seedGallery ? study.plates : [];
+  const uploads = seedGallery && study ? [] : galleryPlates(project.gallery);
+  const cover = project.coverImage || project.image;
   const facts = [
     { label: "Client", value: project.client },
-    { label: "Sector", value: project.sector },
-    { label: "Discipline", value: project.discipline },
-    { label: "Year", value: project.year },
-  ];
+    { label: "Industry", value: project.category },
+    { label: "When", value: project.year },
+    { label: "Engagement", value: fresh ? study?.engagement : undefined },
+  ].filter((fact) => fact.value);
 
   return (
-    <div className="bg-white text-black">
-      <Navbar />
-      <CustomCursor />
-      <article className="px-6 md:px-10 max-w-[1400px] mx-auto pt-28 md:pt-36 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 lg:gap-20 md:items-center">
-          <ProjectHero src={project.image} alt={project.title} />
-          <div className="min-w-0 project-fade">
-            <p className="twc-micro text-black/45 mb-4">{project.category}</p>
-            <h1 className="twc-h1 mb-6 [text-wrap:balance]">{project.title}</h1>
-            {project.description && (
-              <ProjectCopy key={project.slug} text={project.description} />
-            )}
-            <div className="mt-4">
-              <ShareProject key={project.slug} title={project.title} />
+    <Shell>
+      <article ref={root} className="case">
+        <header className="case-head" data-head="dark">
+          <h1 className="case-title mask"><span className="rise">{project.title}</span></h1>
+          {fresh && <p>{study?.line}.</p>}
+          <div className="case-cover" style={{ aspectRatio: String(Math.min(2.4, Math.max(1.35, ratioOf(cover)))) }}>
+            <Pic name={cover} alt={study?.coverAlt || project.title} eager focus={study?.focus} />
+          </div>
+        </header>
+        <div className="case-body paper" data-head="light">
+          <div className="case-intro">
+            <div className="case-copy">
+              <p>{formatProjectCopy(project.description || "")}</p>
+              {fresh && study?.approach && <p>{study.approach}</p>}
             </div>
-            <dl className="grid grid-cols-2 gap-x-8 gap-y-6 mt-10">
-              {facts.map((fact) => (
-                <div key={fact.label} className="min-w-0">
-                  <dt className="twc-micro text-black/40 mb-1">{fact.label}</dt>
-                  <dd className="text-black break-words">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="case-facts">
+              <dl>{facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
+              {study && <><h2>What we did</h2><ul>{study.scope.map((item) => <li key={item}>{item}</li>)}</ul></>}
+              <ShareProject title={project.title} />
+            </div>
           </div>
+          {isUsableVideo(project.videoUrl, project.videoConfirmed) && (
+            <div className="case-video"><iframe src={project.videoUrl} title={project.title} allow="fullscreen; picture-in-picture" allowFullScreen loading="lazy" /></div>
+          )}
+          {plates.length > 0 && (
+            <div className="plates">{plates.map((plate) => <figure key={plate.image} className={`plate-${plate.size || "full"}`}><Pic name={plate.image} alt={plate.alt} sizes={plate.size === "full" ? "100vw" : "(max-width: 760px) 100vw, 50vw"} /></figure>)}</div>
+          )}
+          {uploads.length > 0 && (
+            <div className="plates">{uploads.map((plate, index) => <figure key={plate.src} className="plate-full"><Pic name={plate.src} alt={plate.caption || `${project.title}, image ${index + 1}`} />{plate.caption && <figcaption>{plate.caption}</figcaption>}</figure>)}</div>
+          )}
+          {seedGallery && study?.board && (
+            <details className="case-board"><summary>See the full project board</summary><Pic name={study.board} alt={`Complete ${project.title} project board`} sizes="(max-width: 1100px) 100vw, 1100px" /></details>
+          )}
         </div>
-
-        {showVideo && (
-          <div className="mx-auto mt-20 max-w-[1120px] aspect-video">
-            <iframe
-              src={project.videoUrl}
-              title={project.title}
-              className="h-full w-full"
-              allow="fullscreen; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
+        {related.length > 0 && (
+          <section className="related paper" data-head="light"><h2>More in {project.category.toLowerCase()}</h2><div className="work-grid">{related.map((item) => <WorkTile key={item.slug} project={item} />)}</div></section>
         )}
-
-        {plates.length > 0 && (
-          <div className="mt-20 md:mt-28 border-t border-black/10 pt-16 md:pt-24 space-y-20 md:space-y-28">
-            {plates.map((plate, index) => (
-              <GalleryImage key={`${plate.src}-${index}`} plate={plate} alt={`${project.title} ${index + 1}`} />
-            ))}
-          </div>
+        {next && next.slug !== project.slug && (
+          <Go to={`/project/${next.slug}`} className="case-next" data-head="dark">
+            <span className="case-next-media"><Pic name={next.coverImage || next.image} alt="" focus={next.study?.focus} /></span>
+            <span className="case-next-text"><span>Next project</span><strong>{next.title}</strong></span>
+          </Go>
         )}
       </article>
-
-      {next && next.slug !== project.slug && (
-        <div className="px-6 md:px-10">
-          <Link
-            to={`/project/${next.slug}`}
-            className="group mx-auto flex max-w-[1400px] items-center gap-6 border-t border-black/10 py-12 md:py-16"
-          >
-            <img
-              src={next.image}
-              alt=""
-              className="h-16 w-24 shrink-0 object-contain"
-            />
-            <span className="min-w-0">
-              <span className="twc-micro block text-black/45 mb-2">Next project</span>
-              <span className="twc-h2 block transition-opacity duration-300 group-hover:opacity-55">{next.title}</span>
-            </span>
-          </Link>
-        </div>
-      )}
-      <Footer />
-    </div>
+    </Shell>
   );
 }

@@ -1,0 +1,13 @@
+{
+  "origin": "https://www.tippleworks.com",
+  "image": "/social/tippleworks-2027.jpg",
+  "pages": {
+    "/": { "title": "Tipple Works Co. | Independent creative and marketing agency, India", "description": "Tipple Works Co. is an independent, creative-first marketing and design agency. Your extended marketing team for brand identity, packaging, campaigns, social media, events and hospitality." },
+    "/work": { "title": "Work | Tipple Works Co.", "description": "Campaigns, packaging, identities and events by Tipple Works Co. for SulaFest, Sula Vineyards, Paul And Mike, SPRIG, Provogue, Forbes India and more." },
+    "/services": { "title": "Services | Tipple Works Co.", "description": "Strategy, brand identity, packaging, social media, AI-assisted production, performance marketing, influencer marketing, events, hospitality marketing and websites." },
+    "/about": { "title": "About | Tipple Works Co.", "description": "Meet the founders of Tipple Works Co., an independent creative and marketing agency that works as part of your team." },
+    "/contact": { "title": "Contact | Tipple Works Co.", "description": "Tell Tipple Works Co. about your brand, launch or event. Based in Mumbai, India." },
+    "/privacy-policy": { "title": "Privacy Policy | Tipple Works Co.", "description": "How Tipple Works Co. collects, uses and protects personal information." },
+    "/terms-of-service": { "title": "Terms of Service | Tipple Works Co.", "description": "Terms for using the Tipple Works Co. website and services." }
+  }
+}

@@ -1,73 +1,49 @@
-# Welcome to your Lovable project
+# Tipple Works Co. website
 
-## Project info
+React and Vite site for https://www.tippleworks.com. Vercel deploys `main` to production and every other branch to a preview.
 
-**URL**: https://lovable.dev/projects/2d20ce0f-a644-49c4-8213-9e456caed53a
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/2d20ce0f-a644-49c4-8213-9e456caed53a) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Needs Node 22.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install --legacy-peer-deps
+npm run dev      # http://localhost:8080
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+Without the Supabase variables in `.env.example`, the site runs on the content in this repository.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Which content wins
 
-**Use GitHub Codespaces**
+The admin at `/admin` is live. Anything edited there appears on the site.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+The CMS was filled from the 2025 site. Where a field still holds that original text, the site shows the 2027 content from this repository instead. The rules are in `src/lib/cms/refresh.ts`. To take over a field, edit it in the admin.
 
-## What technologies are used for this project?
+## Add or change a brand
 
-This project is built with:
+`src/data/brands.ts` is the only place for a brand's spelling, sector, parent, years, scope and logo. This repository is public, so only add brands that are cleared to be named.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+1. Add an entry to `brands.ts` with a short `id`.
+2. Add the logo source to `scripts/build-logos.py` and run it. It writes a one-colour transparent logo to `public/clients/` and its size to `src/data/logos.json`. The wall evens out visual size from those numbers.
+3. Set `caseStudy` to a project slug if the logo should link somewhere.
 
-## How can I deploy this project?
+While the CMS is online, a brand also needs a published entry under Clients in the admin. Unpublishing it there removes it from the wall. A client added only in the admin appears with its uploaded logo.
 
-Simply open [Lovable](https://lovable.dev/projects/2d20ce0f-a644-49c4-8213-9e456caed53a) and click on Share -> Publish.
+## Add or change a case study
 
-## Can I connect a custom domain to my Lovable project?
+Create the project in the admin. It gets a page, a tile on Work and any gallery images you upload.
 
-Yes it is!
+For an art-directed page, add an entry under the same slug in `src/data/caseStudies.ts`:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- `cover`, `inset` and `plates` name images in `src/data/media.json`.
+- `homeFeatured` sets the full-screen projects on the homepage. Choosing different featured projects in the admin overrides it.
+- `homeGallery` and `workOrder` set the homepage tiles and the Work page order.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+State results only when the client has confirmed them.
+
+## Add images
+
+Add the source and crop to `CUTS` in `scripts/build-media.py`, then run `python scripts/build-media.py <name>`. It needs Pillow. It reads sources from the last commit, so commit the source first. Responsive sizes go to `public/work/`.
+
+## Page titles and link previews
+
+Edit `src/data/seo.json`. The build writes one HTML file per route with its own title, description and preview image, plus `sitemap.xml`.

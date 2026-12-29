@@ -1,65 +1,30 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { Navbar } from "../components/Navbar";
-import Footer from "@/components/Footer";
-import { CustomCursor } from "@/components/CustomCursor";
+import { useMemo, useState } from "react";
+import { Shell } from "@/components/site/Shell";
+import { WorkTile } from "@/components/site/WorkTile";
+import { workOrder } from "@/data/caseStudies";
+import { copy } from "@/lib/cms/refresh";
 import { usePage, usePageSeo, useProjects } from "@/lib/cms/usePublic";
 
+const rank = (slug: string) => { const at = workOrder.indexOf(slug); return at < 0 ? -1 : at; };
+
 export default function Work() {
-  const projectData = useProjects();
-  const page = usePage("/work");
   usePageSeo("/work");
-  const [filter, setFilter] = useState("all");
-  const categories = Array.from(new Set(projectData.map((p) => p.category)));
-
-  const filteredProjects =
-    filter === "all" ? projectData : projectData.filter((p) => p.category === filter);
-
-  const filters = ["all", ...categories];
-
+  const page = usePage("/work");
+  const projects = useProjects();
+  const [filter, setFilter] = useState("All");
+  const ordered = useMemo(() => [...projects].sort((a, b) => rank(a.slug) - rank(b.slug)), [projects]);
+  const filters = ["All", ...new Set(ordered.map((project) => project.category))];
+  const shown = filter === "All" ? ordered : ordered.filter((project) => project.category === filter);
   return (
-    <div className="bg-black text-white min-h-screen">
-      <Navbar />
-      <CustomCursor />
-      <div className="px-6 md:px-10 pt-28 md:pt-36 text-center">
-        <h1 className="twc-h1 mb-8">{String(page?.content?.heading || "Selected Work")}</h1>
-        <div className="flex flex-wrap justify-center gap-2 mb-10 md:mb-14">
-          {filters.map((cat) => {
-            const active = filter === cat;
-            return (
-              <button
-                key={cat}
-                onClick={() => setFilter(cat)}
-                className={`px-3 py-1 text-sm rounded-full border transition-colors ${
-                  active ? "bg-white text-black border-white" : "text-white/80 border-white/30 hover:border-white"
-                }`}
-              >
-                {cat === "all" ? "All Work" : cat}
-              </button>
-            );
-          })}
+    <Shell>
+      <section className="work-page paper" data-head="light">
+        <h1>{copy(page?.content?.heading, "Work")}</h1>
+        <div className="filters" role="group" aria-label="Filter work by industry">
+          {filters.map((name) => <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}</button>)}
         </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-12 px-3 md:px-4 mb-8">
-        {filteredProjects.map((project) => (
-          <Link key={project.slug} to={`/project/${project.slug}`} className="group block">
-            <div className="overflow-hidden">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-64 sm:h-72 lg:h-80 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.015]"
-              />
-            </div>
-            <div className="px-3 pt-4 pb-2">
-              <h2 className="text-xl font-medium tracking-[-0.03em]">{project.title}</h2>
-              <p className="twc-micro text-white/45 mt-2">{project.category}</p>
-            </div>
-          </Link>
-        ))}
-      </div>
-
-      <Footer />
-    </div>
+        <p className="sr-only" role="status">{shown.length} projects shown</p>
+        <div className="work-grid" key={filter}>{shown.map((project, index) => <WorkTile key={project.slug} project={project} heading="h2" eager={index < 2} />)}</div>
+      </section>
+    </Shell>
   );
 }

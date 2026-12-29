@@ -8,7 +8,7 @@ import Work from "./pages/Work";
 import Services from "./pages/Services";
 import Contact from "./pages/Contactinnerpage";
 import NotFound from "./pages/NotFound";
-import ScrollToTop from "./components/ScrollToTop";
+import { TransitionProvider } from "./components/site/Transition";
 import { lazy, Suspense } from "react";
 
 const AdminApp = lazy(() => import("./admin/AdminApp"));
@@ -16,7 +16,7 @@ const AdminApp = lazy(() => import("./admin/AdminApp"));
 const App = () => {
   return (
     <BrowserRouter>
-      <ScrollToTop />
+      <TransitionProvider>
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/about" element={<About />} />
@@ -36,6 +36,7 @@ const App = () => {
         />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </TransitionProvider>
     </BrowserRouter>
   );
 };

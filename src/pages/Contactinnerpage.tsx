@@ -1,161 +1,46 @@
-
-import { useEffect } from 'react';
-import { Navbar } from '@/components/Navbar';
-import Footer from "@/components/Footer";
-import { CustomCursor } from '@/components/CustomCursor';
-import { Instagram, MapPin, Phone, Mail } from 'lucide-react';
+import { useState, type FormEvent } from "react";
+import { Shell } from "@/components/site/Shell";
 import { fallbackSettings } from "@/lib/cms/fallback";
+import { copy } from "@/lib/cms/refresh";
 import { usePage, usePageSeo, useSiteSettings } from "@/lib/cms/usePublic";
 
-const Contact = () => {
+export default function Contact() {
+  usePageSeo("/contact");
   const settings = useSiteSettings(fallbackSettings);
   const page = usePage("/contact");
-  usePageSeo("/contact");
-  useEffect(() => {
-    document.title = "Contact Us | Tipple Works Co.";
-  }, []);
+  const [sent, setSent] = useState(false);
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const field = (name: string) => String(data.get(name) || "");
+    const body = `Name: ${field("name")}\nEmail: ${field("email")}\nPhone: ${field("phone")}\n\n${field("message")}`;
+    window.location.href = `mailto:${settings.email}?subject=${encodeURIComponent("New project — " + field("name"))}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  };
 
   return (
-    <div className="bg-black text-white min-h-screen">
-      <CustomCursor />
-      <Navbar />
-      
-      <main className="pt-32 pb-20 px-6 md:px-10">
-        <div className="container mx-auto">
-          <div className="max-w-4xl mx-auto">
-            <h1 className="twc-display mb-6">{String(page?.content?.headline || "Let's Create")}</h1>
-            <p className="twc-body text-white/60 mb-14 max-w-xl">{String(page?.content?.intro || "Ready to transform your brand? Get in touch with us.")}</p>
-            
-            <div className="grid md:grid-cols-2 gap-12">
-              <div>
-                <h2 className="twc-heading text-[clamp(1.5rem,2.5vw,2rem)] mb-8">Contact Information</h2>
-                
-                <div className="space-y-6">
-                  <div className="flex items-start">
-                    <Phone className="w-5 h-5 mt-1 mr-4 text-tipple-yellow" />
-                    <div>
-                      <p className="text-lg font-medium">Phone</p>
-                      <a href={settings.phone_href} className="text-zinc-400 hover:text-white transition-colors">
-                        {settings.phone}
-                      </a>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start">
-                    <Mail className="w-5 h-5 mt-1 mr-4 text-tipple-red" />
-                    <div>
-                      <p className="text-lg font-medium">Email</p>
-                      <a href={`mailto:${settings.email}`} className="text-zinc-400 hover:text-white transition-colors">
-                        {settings.email}
-                      </a>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start">
-                    <MapPin className="w-5 h-5 mt-1 mr-4 text-tipple-purple" />
-                    <div>
-                      <p className="text-lg font-medium">Location</p>
-                      <p className="text-zinc-400">
-                        {settings.address}
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start">
-                    <Instagram className="w-5 h-5 mt-1 mr-4 text-zinc-300" />
-                    <div>
-                      <p className="text-lg font-medium">Social</p>
-                      <a 
-                        href={settings.instagram_contact} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="text-zinc-400 hover:text-white transition-colors"
-                      >
-                        {settings.instagram_handle}
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <div>
-                <h2 className="twc-heading text-[clamp(1.5rem,2.5vw,2rem)] mb-8">Send a Message</h2>
-                <form
-                  className="space-y-4"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    const data = new FormData(event.currentTarget);
-                    const name = String(data.get("name") || "");
-                    const email = String(data.get("email") || "");
-                    const phone = String(data.get("phone") || "");
-                    const message = String(data.get("message") || "");
-                    const body = `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\n${message}`;
-                    window.location.href = `mailto:${settings.email}?subject=${encodeURIComponent("New project — " + name)}&body=${encodeURIComponent(body)}`;
-                  }}
-                >
-                  <div>
-                    <label htmlFor="name" className="sr-only">Name</label>
-                    <input 
-                      name="name"
-                      id="name"
-                      type="text" 
-                      placeholder="Name" 
-                      className="w-full bg-transparent border-b border-white/25 py-3 placeholder:text-white/35 focus:outline-none focus:border-white"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="email" className="sr-only">Email</label>
-                    <input 
-                      name="email"
-                      required
-                      id="email"
-                      type="email" 
-                      placeholder="Email" 
-                      className="w-full bg-transparent border-b border-white/25 py-3 placeholder:text-white/35 focus:outline-none focus:border-white"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="phone" className="sr-only">Phone</label>
-                    <input 
-                      name="phone"
-                      id="phone"
-                      type="tel" 
-                      placeholder="Phone (optional)" 
-                      className="w-full bg-transparent border-b border-white/25 py-3 placeholder:text-white/35 focus:outline-none focus:border-white"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="message" className="sr-only">Message</label>
-                    <textarea 
-                      name="message"
-                      required
-                      id="message"
-                      placeholder="Tell us about your project" 
-                      rows={5}
-                      className="w-full bg-transparent border-b border-white/25 py-3 placeholder:text-white/35 focus:outline-none focus:border-white"
-                    ></textarea>
-                  </div>
-                  
-                  <div>
-                    <button 
-                      type="submit" 
-                      className="w-full py-3 px-4 bg-white text-black rounded-full transition-transform duration-500 hover:scale-[1.02]"
-                    >
-                      Submit
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
+    <Shell invite={false}>
+      <section className="contact" data-head="dark">
+        <div className="contact-lead">
+          <h1>{copy(page?.content?.headline, "Let’s talk.")}</h1>
+          <p>{copy(page?.content?.intro, "Tell us what you are launching, fixing or dreaming up.")}</p>
+          <address>
+            <a href={`mailto:${settings.email}`}>{settings.email}</a>
+            <a href={settings.phone_href}>{settings.phone}</a>
+            <a href={settings.instagram_contact} target="_blank" rel="noopener noreferrer">{settings.instagram_handle}</a>
+            <span>{settings.address}</span>
+          </address>
         </div>
-      </main>
-      
-      <Footer />
-    </div>
+        <form onSubmit={submit}>
+          <label htmlFor="name">Your name</label><input id="name" name="name" type="text" autoComplete="name" />
+          <label htmlFor="email">Email</label><input id="email" name="email" type="email" required autoComplete="email" />
+          <label htmlFor="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autoComplete="tel" />
+          <label htmlFor="message">What are you working on?</label><textarea id="message" name="message" required rows={4} />
+          <button type="submit" className="button is-light">Write the email</button>
+          <p role="status">{sent ? `Your email app should now be open with the message ready to send. If it isn’t, write to ${settings.email}.` : "This opens your email app with the message filled in."}</p>
+        </form>
+      </section>
+    </Shell>
   );
-};
-export default Contact;
+}
