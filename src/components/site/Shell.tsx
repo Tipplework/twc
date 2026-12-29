@@ -24,7 +24,8 @@ function useSmoothScroll() {
 }
 
 function Header() {
-  const links = useNav("header", fallbackHeader).filter((link) => link.href !== "/");
+  const edited = useNav("header", fallbackHeader);
+  const links = edited.some((link) => link.href === "/") ? edited : [fallbackHeader[0], ...edited];
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(true);

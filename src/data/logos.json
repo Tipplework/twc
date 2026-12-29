@@ -44,6 +44,11 @@
   "h": 339,
   "ink": 0.38
  },
+ "copper-chimney": {
+  "w": 720,
+  "h": 75,
+  "ink": 0.2
+ },
  "copper-grillhouse": {
   "w": 652,
   "h": 560,

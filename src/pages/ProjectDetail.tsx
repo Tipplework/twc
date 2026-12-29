@@ -29,8 +29,8 @@ function ShareProject({ title }: { title: string }) {
   return <button type="button" onClick={share} className="button">{copied ? "Link copied" : "Share this project"}</button>;
 }
 
-/** Phones crop covers to a tall box, so they need a wider file. scripts/page-meta.ts preloads with the same value. */
-const COVER = "(max-width: 760px) 170vw, 100vw";
+/** scripts/page-meta.ts preloads with the same value. */
+const COVER = "(max-width: 900px) 100vw, 58vw";
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -39,7 +39,7 @@ export default function ProjectDetail() {
   const all = useProjects();
   const root = useRef<HTMLDivElement>(null);
   const related = useMemo(
-    () => all.filter((item) => item.slug !== project?.slug && item.slug !== next?.slug && item.category === project?.category).slice(0, 2),
+    () => all.filter((item) => item.slug !== project?.slug && item.slug !== next?.slug && item.category === project?.category).slice(0, 3),
     [all, project, next]
   );
 
@@ -58,7 +58,6 @@ export default function ProjectDetail() {
     if (!root.current?.querySelector(".case-cover")) return;
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(".case-cover", { clipPath: "circle(12% at 50% 40%)" }, { clipPath: "circle(100% at 50% 40%)", duration: 1.4, delay: 0.1, ease: "power3.inOut" });
-      gsap.fromTo(".case-cover > *", { scale: 1.12 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".case-cover", start: "top bottom", end: "bottom top", scrub: true } });
       gsap.from(".case-title .rise", { yPercent: 110, duration: 1, delay: 0.2 });
     });
   }, { scope: root, dependencies: [project?.slug], revertOnUpdate: true });
@@ -71,7 +70,6 @@ export default function ProjectDetail() {
   const plates = study && seedGallery ? study.plates : [];
   const uploads = seedGallery && study ? [] : galleryPlates(project.gallery);
   const cover = project.coverImage || project.image;
-  const [field, ink] = study?.colour ?? ["#000", "#fff"];
   const facts = [
     { label: "Client", value: project.client },
     { label: "Industry", value: project.category },
@@ -82,25 +80,21 @@ export default function ProjectDetail() {
   return (
     <Shell>
       <article ref={root} className="case">
-        <header className="case-head" data-flat="" data-head={ink === "#fff" ? "dark" : "light"} style={{ background: field, color: ink }}>
-          <h1 className="case-title mask"><span className="rise">{project.title}</span></h1>
-          {fresh && <p>{study?.line}.</p>}
-          <div className={`case-cover${study?.discs ? " is-discs" : (widthOf(cover) ?? 2000) < 1200 ? " is-small" : ""}`}>
+        <header className="case-top paper" data-head="light">
+          <div className={`case-cover${study?.discs && project.coverIsNew ? " is-discs" : ""}`}>
             {study?.discs && project.coverIsNew ? <Discs /> : study?.film && project.coverIsNew ? <Film sizes={COVER} film={study.film} alt={study.coverAlt} eager focus={study.focus} /> : <Pic sizes={COVER} name={cover} alt={study?.coverAlt || project.title} eager focus={study?.focus} />}
+          </div>
+          <div className="case-story">
+            <h1 className="case-title mask"><span className="rise">{project.title}</span></h1>
+            <p>{formatProjectCopy(project.description || "")}</p>
+            {fresh && study?.approach && <p>{study.approach}</p>}
+            <dl>{facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+              {study && <div><dt>What we did</dt><dd>{study.scope.join(", ")}</dd></div>}</dl>
+            <ShareProject title={project.title} />
           </div>
         </header>
         <div className="case-body paper" data-head="light">
-          <div className="case-intro">
-            <div className="case-copy">
-              <p>{formatProjectCopy(project.description || "")}</p>
-              {fresh && study?.approach && <p>{study.approach}</p>}
-            </div>
-            <div className="case-facts">
-              <dl>{facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
-              {study && <><h2>What we did</h2><ul>{study.scope.map((item) => <li key={item}>{item}</li>)}</ul></>}
-              <ShareProject title={project.title} />
-            </div>
-          </div>
+          {seedGallery && study?.board && <div className="case-board"><Pic name={study.board} alt={`${project.title} project board, showing the work in use`} sizes="(max-width: 1300px) 100vw, 1240px" /></div>}
           {isUsableVideo(project.videoUrl, project.videoConfirmed) && (
             <div className="case-video"><iframe src={project.videoUrl} title={project.title} allow="fullscreen; picture-in-picture" allowFullScreen loading="lazy" /></div>
           )}
@@ -110,12 +104,9 @@ export default function ProjectDetail() {
           {uploads.length > 0 && (
             <div className="plates">{uploads.map((plate, index) => <figure key={plate.src} className="plate-full"><Pic name={plate.src} alt={plate.caption || `${project.title}, image ${index + 1}`} />{plate.caption && <figcaption>{plate.caption}</figcaption>}</figure>)}</div>
           )}
-          {seedGallery && study?.board && (
-            <details className="case-board"><summary>See the full project board</summary><Pic name={study.board} alt={`Complete ${project.title} project board`} sizes="(max-width: 1100px) 100vw, 1100px" /></details>
-          )}
         </div>
         {related.length > 0 && (
-          <section className="related paper" data-head="light"><h2>More in {project.category.toLowerCase()}</h2><div className="work-grid">{related.map((item) => <WorkTile key={item.slug} project={item} />)}</div></section>
+          <section className="related" data-head="dark"><h2>More in {project.category.toLowerCase()}</h2><div className="work-grid">{related.map((item) => <WorkTile key={item.slug} project={item} />)}</div></section>
         )}
         {next && next.slug !== project.slug && (
           <Go to={`/project/${next.slug}`} className="case-next" data-head="dark">

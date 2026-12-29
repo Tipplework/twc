@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { useCapabilities } from "@/components/site/Capabilities";
+import { useCapabilities } from "@/data/useCapabilities";
 import { Pic } from "@/components/site/Pic";
 import { Shell } from "@/components/site/Shell";
 import { GROUPS } from "@/data/capabilities";
@@ -33,7 +33,7 @@ export default function Services() {
       <section className="services-head paper" data-head="light">
         <h1><span>Think it,</span> <span>make it,</span> <span>run it</span></h1>
         <div>
-          <p>Bring us in for one job or the whole year. The same people think it through, design it, make it and put it in front of customers.</p>
+          <p>TWC covers the whole of marketing, so your brand never has to be explained twice. Hire us for one label or the full year. The people who plan it also make it and run it.</p>
           <div className="actions">
             <a className="button is-solid" href={deck} target="_blank" rel="noopener noreferrer">{String(page?.content?.deck_label || "View our deck")}</a>
             <button type="button" className="button" onClick={share}>{copied ? "Link copied" : String(page?.content?.share_label || "Share")}</button>

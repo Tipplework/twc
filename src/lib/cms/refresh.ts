@@ -124,7 +124,7 @@ export function refreshProject(project: Project): SiteProject {
     year: project.year === seed.year ? study.years : project.year,
     category: project.category === seed.category ? study.sector : project.category,
     seoTitle: !project.seoTitle || project.seoTitle === `${seed.title} | Tipple Works Co.` ? `${study.title} | Tipple Works Co.` : project.seoTitle,
-    seoDescription: !project.seoDescription || copyIsNew ? `${study.line}. ${study.scope.slice(0, 3).join(", ")} by Tipple Works Co.` : project.seoDescription,
+    seoDescription: !project.seoDescription || copyIsNew ? `${study.line}. ${study.scope.slice(0, 3).join(", ")} by TWC` : project.seoDescription,
   };
 }
 

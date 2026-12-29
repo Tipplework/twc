@@ -39,10 +39,10 @@ For an art-directed page, add an entry under the same slug in `src/data/caseStud
 - `colour` is the page's background and text colour.
 - `cover` and `plates` name images in `src/data/media.json`. Give small artwork a `field` colour so it is shown at its own size.
 - `film` names a clip in `public/film/`.
-- `homeFeatured` sets the full-screen projects on the homepage. Choosing different featured projects in the admin overrides it.
+- `homeFeatured` sets the homepage grid (nine projects). Choosing different featured projects in the admin overrides it.
 - `workOrder` sets the Work page order.
 
-A featured project can have its own homepage layout in `src/components/site/Scenes.tsx`. Without one it fills the screen with its cover.
+The grid shows the client logo over a photo. `tilePhotos` picks a different photo from the case cover. The homepage shows twelve client logos, chosen by `featured` in `brands.ts`; the full list is on the About page.
 
 State results only when the client has confirmed them.
 

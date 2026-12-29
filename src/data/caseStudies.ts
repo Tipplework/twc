@@ -32,7 +32,7 @@ export type CaseStudy = {
 export const caseStudies: Record<string, CaseStudy> = {
   "sula-fest": {
     title: "SulaFest", line: "Marketing and running India's vineyard music festival, end to end", sector: "Events", years: "2022–present", engagement: "Annual project",
-    overview: "SulaFest brings music, wine, food and a very large crowd to Sula Vineyards in Nashik. Tipple Works Co. looks after how the festival is seen before the gates open and how it runs once they do.",
+    overview: "SulaFest brings music, wine, food and a very large crowd to Sula Vineyards in Nashik. TWC looks after how the festival is seen before the gates open and how it runs once they do.",
     approach: "One campaign idea has to survive everything: a ticketing post, a wristband, a food stall, the main stage itself. We design the festival as a single identity and stay on the ground with it, managing sponsors, creators and content crews through the weekend.",
     scope: ["Festival marketing", "Creative and design", "On-ground execution", "Influencer management", "Sponsor onboarding and experience", "On-ground content"],
     colour: ["#f26a1b", "#000"], cover: "fest-kv", coverAlt: "SulaFest 2027 key visual: a hot-air balloon made of vines and vinyl over an orange sunrise", focus: "50% 45%", inset: "sulafest-canopy",
@@ -42,9 +42,6 @@ export const caseStudies: Record<string, CaseStudy> = {
       { image: "fest-letters", alt: "Friends in front of tall SulaFest letters among the vines", size: "half" },
       { image: "fest-grapes", alt: "Grape stomping in wooden barrels at a sponsor area", size: "full" },
       { image: "fest-stage", alt: "The amphitheatre stage before the crowd arrives", size: "full" },
-      { image: "sulafest-crowd", alt: "Performers facing a packed crowd under falling confetti", size: "full" },
-      { image: "sulafest-night", alt: "Fireworks over the SulaFest main stage at night", size: "full" },
-      { image: "sulafest-day", alt: "The festival crowd in front of the stage in daylight", size: "half" },
       { image: "fest-dusk", alt: "Food stalls and a crowd at dusk", size: "half" },
     ], board: "board-sulafest",
   },
@@ -60,26 +57,15 @@ export const caseStudies: Record<string, CaseStudy> = {
       { image: "pm-dieline", alt: "Flat artwork for the Christmas Wonder Bar pack", size: "full" },
       { image: "pm-wonderbox", alt: "Red Christmas Wonder Box with chocolate figures", size: "half" },
       { image: "pm-hand", alt: "A hand reaching into a blue Christmas Wonder Box", size: "half" },
-      { image: "paulmike-popcorn", alt: "Chocolate popcorn boxes on a cream blanket", size: "full" },
-      { image: "paulmike-kunafa", alt: "Campaign for the Dubai Kunafa chocolate bar", size: "third" },
-      { image: "paulmike-barks", alt: "Campaign for mixed berry chocolate barks", size: "third" },
-      { image: "paulmike-tree", alt: "Christmas chocolate packs hanging in a decorated tree", size: "third" },
-      { image: "paulmike-dates", alt: "Poster reading Dates sweetened chocolate done right", size: "half" },
-      { image: "paulmike-booth", alt: "Design for a wooden Paul And Mike chocolate booth", size: "half" },
     ], board: "board-paulmike",
   },
   provogue: {
     title: "Provogue Luggage", line: "Taking a fashion name into travel", sector: "Lifestyle", years: "2024–25", engagement: "Retainer, completed",
-    overview: "Provogue helped define urban style in India. In 2024 the name moved into luggage, and Tipple Works Co. led the brand's marketing for the launch.",
+    overview: "Provogue helped define urban style in India. In 2024 the name moved into luggage, and TWC led the brand's marketing for the launch.",
     approach: "We treated the suitcases as fashion. The imagery lives in the street and the desert rather than an airport, and the colour of each case set the palette for everything around it.",
     scope: ["Go-to-market", "Brand identity", "Packaging", "Photo and video shoots", "Performance marketing"],
     colour: ["#c9a07a", "#000"], cover: "provogue-desert", coverAlt: "Two Provogue suitcases wheeled across desert sand", focus: "62% 50%", inset: "provogue-yellow",
-    plates: [
-      { image: "provogue-street", alt: "A purple Provogue suitcase beside a painted wall", size: "third" },
-      { image: "provogue-yellow", alt: "A traveller in sunglasses with a yellow Provogue suitcase", size: "third" },
-      { image: "provogue-pink", alt: "Launch offer with a pink suitcase on a plinth", size: "third" },
-      { image: "provogue-launch", alt: "Website banner with a row of pink and grey suitcases", size: "full" },
-    ], board: "board-provogue",
+    plates: [], board: "board-provogue",
   },
   "sula-vineyards": {
     title: "Sula Vineyards", line: "The full marketing mandate for the house of Sula", sector: "Alco-bev", years: "2022–present", engagement: "Retainer",
@@ -88,14 +74,9 @@ export const caseStudies: Record<string, CaseStudy> = {
     scope: ["Offline, trade and online creative", "Event creative", "Content", "Social media", "Influencer marketing", "AI content", "Performance marketing"],
     colour: ["#fedc00", "#000"], cover: "sula-bottles", coverAlt: "Sula Tropicale bottles among mirror balls", focus: "50% 45%", inset: "sula-sorbet",
     plates: [
-      { image: "sula-sorbet", alt: "Poster for the Sula Vineyards Sorbet Soiree in Delhi", size: "third" },
-      { image: "sula-cans", alt: "Holi campaign for Sula wine in cans", size: "third" },
-      { image: "sula-bottles", alt: "Sula Tropicale among mirror balls", size: "third" },
       { image: "sula-auto", alt: "A yellow auto-rickshaw carrying giant Sula bottles", size: "half" },
       { image: "domaine-bar", alt: "The blue tasting bar at Domaine Sula", size: "half" },
       { image: "vineyard-suns", alt: "Vineyard rows from the air with two large yellow Sula suns", size: "full" },
-      { image: "sula-boarding", alt: "Outdoor advertisement offering a tasting for a boarding pass", size: "full" },
-      { image: "sula-glorifier", alt: "Retail display concept shaped like an S, with its first sketch", size: "full" },
     ], board: "board-sula",
   },
   sprig: {
@@ -104,31 +85,21 @@ export const caseStudies: Record<string, CaseStudy> = {
     approach: "The ingredients do the talking. Warm light, real kitchens and food you would actually make give the range one recognisable look on a shelf, a phone or a product page.",
     scope: ["Packaging design", "Brand campaigns", "Social media", "Performance marketing", "Influencer marketing", "Amazon A+ content", "Photo and video shoots"],
     colour: ["#8a5a22", "#fff"], cover: "sprig-jars", coverAlt: "SPRIG seasoning jars in warm afternoon light", focus: "30% 50%", inset: "sprig-cake",
-    plates: [
-      { image: "sprig-cake", alt: "SPRIG vanilla extract beside a layered strawberry cake", size: "half" },
-      { image: "sprig-pancakes", alt: "A bottle of SPRIG vanilla with slices of cake", size: "half" },
-      { image: "sprig-grid", alt: "Nine SPRIG social posts seen together", size: "full" },
-    ], board: "board-sprig",
+    plates: [], board: "board-sprig",
   },
   naar: {
     title: "Naar", line: "Social storytelling for a restaurant in the Himalayas", sector: "Hospitality", years: "2024–25", engagement: "Project, completed",
     overview: "Naar is chef Prateek Sadhu's restaurant near Kasauli, built around the food of the Himalayas. We worked on its social media and editing.",
     scope: ["Social media", "Editing", "Content design"],
     colour: ["#1d2a26", "#fff"], cover: "naar-kitchen", coverAlt: "The Naar team gathered around the kitchen counter", focus: "50% 40%",
-    plates: [
-      { image: "naar-maz", alt: "Announcement for the Naar and Maz collaboration dinner", size: "half" },
-      { image: "naar-grid", alt: "Naar's social feed", size: "half" },
-    ], board: "board-naar",
+    plates: [], board: "board-naar",
   },
   "forbes-w-power": {
     title: "Forbes India W-Power", line: "Event collateral for a programme honouring self-made women", sector: "Events", years: "2025", engagement: "Project",
     overview: "W-Power is the Forbes India programme that recognises self-made women. We designed the marketing collateral that carried the 2025 edition across web, social and print.",
     scope: ["Event marketing collateral", "Social media design", "Editorial and print design"],
     colour: ["#774b9e", "#fff"], cover: "forbes-magazine", coverAlt: "Printed Forbes India W-Power magazine spreads", focus: "50% 50%",
-    plates: [
-      { image: "forbes-phones", alt: "Three W-Power social posts shown on phones", size: "half" },
-      { image: "forbes-laptop", alt: "The W-Power web page on a laptop", size: "half" },
-    ], board: "board-forbes",
+    plates: [], board: "board-forbes",
   },
   zomato: {
     title: "Zomato", line: "Hyperlocal print for cities across Maharashtra", sector: "Food & beverage", years: "2025", engagement: "Project",
@@ -136,40 +107,28 @@ export const caseStudies: Record<string, CaseStudy> = {
     approach: "Each city got its own line, in the language people order in. The layout stayed fixed so a new town could be turned around quickly.",
     scope: ["Campaign creative", "Print production", "Regional distribution and placement"],
     colour: ["#cb202d", "#fff"], cover: "zomato-flyer", coverAlt: "A hand holding a red Zomato flyer against dark leaves", focus: "50% 45%",
-    plates: [{ image: "zomato-posters", alt: "Two Zomato city posters with localised headlines", size: "full" }], board: "board-zomato",
+    plates: [], board: "board-zomato",
   },
   space: {
     title: "Space Coffee", line: "Identity and packaging for coffee from another planet", sector: "Food & beverage", years: "2023", engagement: "Project, completed",
     overview: "Space sells Indian speciality coffee in capsules and dip bags. We created the identity, the logo and a packaging system that takes the name literally.",
     scope: ["Brand identity", "Logo", "Packaging"],
     colour: ["#5b0f12", "#fff"], cover: "space-craze", coverAlt: "A Space Coffee capsule box in red light, surrounded by beans", focus: "50% 45%",
-    plates: [
-      { image: "space-hyperdrive", alt: "Hyperdrive capsule box with an illustrated astronaut", size: "half" },
-      { image: "space-boxes", alt: "Two Space single-estate capsule boxes", size: "half" },
-      { image: "space-dip", alt: "Launch artwork for Space dip bags", size: "half" },
-      { image: "space-capsules", alt: "Red and blue Space coffee capsules", size: "half" },
-    ], board: "board-space",
+    plates: [], board: "board-space",
   },
   "estate-monkeys": {
     title: "Estate Monkeys", line: "A loud pack for a serious bean", sector: "Food & beverage", years: "2023", engagement: "Project, completed",
     overview: "Estate Monkeys sells coffee straight from the estate. We created its identity, logo and packaging: a monkey in glasses, and type that refuses to sit still.",
     scope: ["Brand identity", "Logo", "Packaging"],
     colour: ["#f47a20", "#000"], cover: "estate-pouch", coverAlt: "Hands holding a pouch of Estate Monkeys coffee", focus: "50% 50%",
-    plates: [
-      { image: "estate-cherries", alt: "Freshly picked coffee cherries", size: "full" },
-      { image: "estate-bag", alt: "An open bag of Estate Monkeys coffee with scattered beans", size: "half" },
-      { image: "estate-boxes", alt: "Estate Monkeys pouch and coffee box", size: "half" },
-    ], board: "board-estate",
+    plates: [], board: "board-estate",
   },
   DSG: {
     title: "DSG Consumer Partners", line: "Set, stage and story for an investor's annual meeting", sector: "Events", years: "2025–26", engagement: "Annual project",
     overview: "DSG Consumer Partners backs consumer brands. We design and produce its annual general meeting, including the stage, the brand booths and the content that comes out of the room.",
     scope: ["Event marketing collateral", "Stage and booth design", "Production", "Content creation"],
     colour: ["#1c2f6b", "#fff"], cover: "dsg-stage", coverAlt: "Stage design for the DSG Consumer Partners annual meeting", focus: "100% 50%",
-    plates: [
-      { image: "dsg-booth", alt: "Booth design for a DSG portfolio brand", size: "half" },
-      { image: "dsg-entrance", alt: "Entrance and registration design for the DSG meeting", size: "half" },
-    ], board: "board-dsg",
+    plates: [], board: "board-dsg",
   },
   "the-source": {
     title: "The Source at Sula", line: "Everything a guest sees, from the first ad to the room key", sector: "Hospitality", years: "2022–present", engagement: "Retainer",
@@ -177,9 +136,6 @@ export const caseStudies: Record<string, CaseStudy> = {
     scope: ["In-room collateral", "Menus", "Property signage", "Content and social media", "Influencer marketing", "Performance marketing"],
     colour: ["#2f5a2b", "#fff"], cover: "source-green", coverAlt: "The Source seen from the air, a yellow tower in green hills", focus: "50% 55%",
     plates: [
-      { image: "source-rows", alt: "A gazebo among rows of vines at The Source", size: "half" },
-      { image: "source-arch", alt: "Breakfast table under an arch overlooking the vines", size: "half" },
-      { image: "source-stationery", alt: "Stationery and graphic elements for The Source", size: "full" },
       { image: "source-vineyard", alt: "The vineyard road leading to The Source", size: "full" },
     ], board: "board-sourceresort",
   },
@@ -188,11 +144,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     overview: "The Source is Sula's more classical wine label. Our work covers its campaigns, its place in the shop and the objects that go home with it.",
     scope: ["Campaign creative", "Trade marketing and retail display", "Content and social media", "Influencer marketing", "Performance marketing"],
     colour: ["#d9cbb0", "#000"], cover: "sourcewines-basket", coverAlt: "Bottles of The Source wine in a picnic basket", focus: "50% 50%",
-    plates: [
-      { image: "sourcewines-landmark", alt: "Print advertisement for The Source Moscato", size: "half" },
-      { image: "sourcewines-glorifier", alt: "Retail counter design for The Source", size: "half" },
-      { image: "sourcewines-totes", alt: "Three tote bags printed with The Source winery", size: "full" },
-    ], board: "board-sourcewines",
+    plates: [], board: "board-sourcewines",
   },
   "beyond-by-sula": {
     title: "Beyond by Sula", line: "Selling stillness beside a lake", sector: "Hospitality", years: "2022–present", engagement: "Retainer",
@@ -267,7 +219,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   "k-hospitality": {
     title: "K Hospitality", line: "Eight restaurants, eight identities, one design team", sector: "Hospitality", years: "2023–present", engagement: "Project", client: "K Hospitality",
-    overview: "K Hospitality runs restaurants and food courts. We create complete identities for its brands: Momo Land, Buns & Slices, Desi Streat, Around the Globe, China South, Copper Grillhouse, Malaysia and British Brewing Company.",
+    overview: "K Hospitality runs restaurants and food courts. We create complete identities for its brands: Momo Land, Buns & Slices, Desi Streat, Around the Globe, China South, Copper Grillhouse, Copper Chimney Malaysia and British Brewing Company.",
     approach: "Each brand has to be read from across a food court in a second, then hold up on a cup, a tray and an apron. We design the logo and the last sauce bottle at the same time.",
     scope: ["Naming", "Logo and palette", "Interiors and signage", "Menus", "Packaging", "Uniforms", "Social media templates"],
     colour: ["#fedc00", "#000"], cover: "k-china-bags", discs: true, coverAlt: "China South bags, Buns & Slices fries and a Desi Streat tray in three circles",
@@ -314,5 +266,21 @@ export const caseStudies: Record<string, CaseStudy> = {
 };
 
 /** The full-screen homepage scenes, in order. Each has its own layout in Scenes.tsx. */
-export const homeFeatured = ["game-on", "sula-fest", "shaze", "paul-and-mike", "k-hospitality", "provogue"];
-export const workOrder = ["game-on", "sula-fest", "shaze", "paul-and-mike", "bhut", "k-hospitality", "sula-vineyards", "provogue", "sprig", "fujifilm", "the-haven", "naar", "forbes-w-power", "space", "the-source", "zomato", "DSG", "estate-monkeys", "beyond-by-sula", "thesourcewines", "york-winery", "buns-and-slices", "rasa", "momoland"];
+export const homeFeatured = ["sula-fest", "game-on", "paul-and-mike", "provogue", "shaze", "zomato", "sula-vineyards", "forbes-w-power", "k-hospitality"];
+/** Photo behind the client's logo on the work grid, where the case cover is not the best choice. `dim` darkens busy or pale photos further. */
+export const tilePhotos: Record<string, { image: string; focus?: string; dim?: number }> = {
+  "sula-fest": { image: "sulafest-night" },
+  "game-on": { image: "go-group", focus: "50% 30%" },
+  "paul-and-mike": { image: "paulmike-popcorn" },
+  "sula-vineyards": { image: "vineyard-suns" },
+  shaze: { image: "film-shaze-lion", focus: "50% 20%" },
+  "k-hospitality": { image: "buns-interior" },
+  "buns-and-slices": { image: "buns-board", dim: 0.74 },
+  "forbes-w-power": { image: "forbes-magazine", dim: 0.72 },
+  fujifilm: { image: "fuji-row", dim: 0.76 },
+  "estate-monkeys": { image: "estate-cherries" },
+  sprig: { image: "sprig-cake" },
+};
+/** Covers that already carry the client's logo. */
+export const logoInCover = new Set(["york-winery", "rasa", "momoland"]);
+export const workOrder = ["sula-fest", "game-on", "paul-and-mike", "provogue", "shaze", "zomato", "sula-vineyards", "forbes-w-power", "k-hospitality", "bhut", "sprig", "fujifilm", "the-haven", "naar", "space", "the-source", "DSG", "estate-monkeys", "beyond-by-sula", "thesourcewines", "york-winery", "buns-and-slices", "rasa", "momoland"];

@@ -17,13 +17,13 @@ export default function Work() {
   const shown = filter === "All" ? ordered : ordered.filter((project) => project.category === filter);
   return (
     <Shell>
-      <section className="work-page paper" data-head="light">
-        <div className="work-head"><h1>{copy(page?.content?.heading, "Work")}</h1>
+      <section className="work-page" data-head="dark">
+        <div className="work-head"><h1>{copy(page?.content?.heading, "Selected work")}</h1>
         <div className="filters" role="group" aria-label="Filter work by industry">
           {filters.map((name) => <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}</button>)}
         </div></div>
         <p className="sr-only" role="status">{shown.length} projects shown</p>
-        <div className="work-grid" key={filter}>{shown.map((project, index) => <WorkTile key={project.slug} project={project} heading="h2" eager={index < 2} />)}</div>
+        <div className="work-grid" key={filter}>{shown.map((project, index) => <WorkTile key={project.slug} project={project} heading="h2" eager={index < 3} />)}</div>
       </section>
     </Shell>
   );
