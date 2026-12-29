@@ -24,7 +24,7 @@ export default function Index() {
 
   return (
     <Shell>
-      <HomeHero headline={["We build brands.", "We build", "what comes next."]} intro="An independent creative and marketing company working at the intersection of strategy, design, culture and commerce." />
+      <HomeHero title="We build brands. We build what comes next." intro="An independent creative and marketing company working at the intersection of strategy, design, culture and commerce." />
       {sectionVisible(featuredSection) && work.length > 0 && (
         <section className="home-work" data-head="dark">
           <div className="work-lead"><h2>{copy(featuredSection?.heading, "Ideas made real.")}</h2><p>{copy(featuredSection?.body, "From the first conversation to the final execution, work that brings brands to life across every touchpoint.")}</p></div>

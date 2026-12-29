@@ -19,7 +19,7 @@ const hasGraphics = () => {
   } catch { return false; }
 };
 
-export function HomeHero({ headline, intro }: { headline: string[]; intro: string }) {
+export function HomeHero({ title, intro }: { /** Read by search engines and screen readers. Not shown. */ title: string; intro: string }) {
   const root = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<Reel | null>(null);
@@ -44,7 +44,6 @@ export function HomeHero({ headline, intro }: { headline: string[]; intro: strin
 
   useGSAP(() => {
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(".hero h1 .line", { yPercent: 108, duration: 1.2, stagger: 0.1, delay: 0.1 });
       gsap.to(".hero-frame", { yPercent: 18, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
     });
   }, { scope: root });
@@ -71,7 +70,7 @@ export function HomeHero({ headline, intro }: { headline: string[]; intro: strin
         <canvas ref={canvas} className={live ? "is-live" : ""} aria-hidden="true" />
       </div>
       <div className="hero-foot">
-        <h1 aria-label={headline.join(" ")}>{headline.map((line) => <span className="mask" key={line} aria-hidden="true"><span className="line">{line}</span></span>)}</h1>
+        <h1 className="sr-only">{title}</h1>
         <div className="hero-side">
           <p>{intro}</p>
           <div className="actions"><Go to="/work" className="button is-light">View our work</Go><Go to="/contact" className="button">Let’s talk</Go></div>
